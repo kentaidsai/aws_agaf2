@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Module 3 · 代理架構、互通與工作流程模式</title><style>
+  :root{--navy:#1b2838;--navy2:#243447;--ink:#0f1722;--orange:#ff9900;--orange-d:#e17b00;
+    --teal:#1aa9a3;--teal-d:#128b86;--paper:#f6f8fb;--card:#fff;--line:#e4e9f0;--muted:#5f6b7a;--good:#1f9d61;
+    --sh:0 2px 10px rgba(20,30,45,.06),0 10px 30px rgba(20,30,45,.05);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#2c4a63 100%);
+    color:#fff;border-radius:22px;padding:34px 38px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;
+    background:radial-gradient(circle,rgba(255,153,0,.28),transparent 68%)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--orange);
+    background:rgba(255,153,0,.12);border:1px solid rgba(255,153,0,.35);padding:5px 12px;border-radius:999px}
+  h1{font-size:32px;font-weight:800;margin:14px 0 6px;letter-spacing:-.5px}
+  .hero .sub{font-size:15px;color:#c7d3e0;max-width:780px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    border-radius:10px;padding:8px 14px;font-size:13px;color:#e7eef6}
+  .chip b{color:#fff}
+  .obj{margin-top:14px;font-size:13px;color:#aeb9c7}.obj b{color:#ffcf8a;font-weight:700}
+  .section-h{display:flex;align-items:center;gap:12px;margin:36px 4px 16px}
+  .section-h .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-weight:800;font-size:15px;flex:0 0 auto}
+  .section-h h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
+  .section-h .en{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.05em}
+  .dims{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+  .dim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 15px 14px;
+    box-shadow:var(--sh);border-top:3px solid var(--c)}
+  .dim .top{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+  .dim .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;
+    background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:16px}
+  .dim .no{font-size:11px;font-weight:800;color:var(--c);letter-spacing:.05em}
+  .dim h3{font-size:14.5px;font-weight:800;line-height:1.3}
+  .dim .en{font-size:11px;color:var(--muted);font-weight:600}
+  .dim p{font-size:12.2px;color:#48586a;margin-top:6px}
+  .dim .eg{font-size:11.4px;color:var(--muted);margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+  .dim .eg b{color:#3a4756}
+  .kc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--sh)}
+  .qcard .qn{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--orange-d);text-transform:uppercase}
+  .qcard .q{font-size:13.5px;font-weight:700;margin:6px 0 10px;color:#22303f}
+  .ans{display:flex;gap:9px;align-items:flex-start;background:#edf9f1;border:1px solid #bfe6cf;border-radius:10px;padding:10px 12px}
+  .ans .ck{color:#fff;background:var(--good);width:20px;height:20px;border-radius:50%;
+    display:grid;place-items:center;font-size:12px;flex:0 0 auto;margin-top:1px}
+  .ans p{font-size:12.4px;color:#1d5138}.ans p b{color:#12492e}
+  .takeaway{margin-top:32px;background:linear-gradient(120deg,#fff7ea,#fdeede);
+    border:1px solid #f4d9a8;border-radius:16px;padding:20px 24px;display:flex;gap:15px;align-items:flex-start}
+  .takeaway .star{font-size:26px;line-height:1}
+  .takeaway h3{font-size:15px;font-weight:800;color:var(--orange-d);margin-bottom:4px}
+  .takeaway p{font-size:13.5px;color:#5a4a2e}
+  footer{margin-top:30px;text-align:center;font-size:11.5px;color:var(--muted)}
+  @media(max-width:920px){.dims{grid-template-columns:repeat(2,1fr)}.kc{grid-template-columns:1fr}h1{font-size:25px}}
+  @media(max-width:540px){.dims{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.wrap{max-width:100%}.hero,.dim,.qcard{box-shadow:none}}
+</style></head><body><div class="wrap"><header class="hero"><span class="kicker">◆ Module 3 · Agentic AI Foundations</span><h1>代理架構、互通與工作流程模式</h1><div class="sub">Architectures, Interoperability &amp; Workflow Patterns — 以 email 代理為案例，學會「如何安排」代理。</div><div class="obj"><b>學習目標：</b> 單／多代理與自主程度 · MCP 與 A2A · 五種工作流程模式</div><div class="hero-meta"><span class="chip">📑 共 <b>38</b> 張投影片</span><span class="chip">🧩 <b>5</b> 種工作流程模式</span><span class="chip">🔌 <b>2</b> 種協定</span><span class="chip">🎬 含示範</span><span class="chip">✅ <b>2</b> 題知識檢核</span></div></header><div class="section-h"><div class="n">1</div><div><h2>重點概念</h2><div class="en">Key Concepts · 架構 → 協定 → 模式 → 案例</div></div></div><div class="dims"><div class="dim" style="--c:#e0568a"><div class="top"><div class="ic">📨</div><div><div class="no">01</div></div></div><h3>案例：email 代理</h3><div class="en">Case Study · AnyCompany</div><p>一個共用信箱產生四種工作（分流、草擬、升級、排程）；之後每個設計決策都套用在它身上。</p></div><div class="dim" style="--c:#d64545"><div class="top"><div class="ic">👤</div><div><div class="no">02</div></div></div><h3>單代理 vs 多代理</h3><div class="en">Single vs Multi-Agent</div><p>單代理＝一個工作、一個迴圈，工作不可分時就足夠；多代理僅在工作可分為專長、獨立並行或需隔離稽核時使用。</p><div class="eg"><b>多一個代理＝多一份協調成本</b></div></div><div class="dim" style="--c:#3b7dd8"><div class="top"><div class="ic">🏛️</div><div><div class="no">03</div></div></div><h3>對等 vs 主管</h3><div class="en">Peers or Supervisor</div><p>水平式：對等專家彼此傳遞，彈性高但沒人掌握全局；垂直式：主管（orchestrator）拆解、委派、彙整，單一責任點但成為關鍵路徑。</p></div><div class="dim" style="--c:#1aa9a3"><div class="top"><div class="ic">🎚️</div><div><div class="no">04</div></div></div><h3>代理程度光譜</h3><div class="en">Agency Spectrum</div><p>三個命名程度：LLM 增強工作流程（固定路徑）、混合式（路由器分流）、自主代理（推理迴圈）。</p><div class="eg"><b>Quick Flows → email 設計 → Quick Research</b></div></div><div class="dim" style="--c:#7c6ce0"><div class="top"><div class="ic">📏</div><div><div class="no">05</div></div></div><h3>給予最小必要自主</h3><div class="en">Least Agency Required</div><p>設計規則：依任務複雜度配置自主程度；越自主，越犧牲可預測性、可稽核性、token 與時間。</p></div><div class="dim" style="--c:#128b86"><div class="top"><div class="ic">🔎</div><div><div class="no">06</div></div></div><h3>Agentic RAG</h3><div class="en">Retrieval as an Action</div><p>標準 RAG：管線決定每次都檢索一次；Agentic RAG：代理自己決定何時檢索、查什麼、夠不夠。</p><div class="eg"><b>檢索機制相同，變的是「誰決定」</b></div></div><div class="dim" style="--c:#e17b00"><div class="top"><div class="ic">🔌</div><div><div class="no">07</div></div></div><h3>MCP：一次建置處處連接</h3><div class="en">Model Context Protocol</div><p>點對點整合隨代理與工具數量倍增；MCP 讓每個代理與工具各連一次。結構：Host／Client／Server，傳輸支援 stdio（本機）與遠端。</p><div class="eg"><b>每個 MCP 連線都是一個信任決策</b></div></div><div class="dim" style="--c:#1b2838"><div class="top"><div class="ic">🤝</div><div><div class="no">08</div></div></div><h3>A2A：代理找代理</h3><div class="en">Agent2Agent Protocol</div><p>工具等著被呼叫；對等代理則要被發現、被詢問能力、被交付工作——透過 Agent Card 與任務生命週期。</p></div><div class="dim" style="--c:#2e8b57"><div class="top"><div class="ic">🧭</div><div><div class="no">09</div></div></div><h3>MCP 與 A2A 如何選</h3><div class="en">Ownership Test</div><p>判準是「對方由誰營運」：你選定並設定的工具用 MCP（垂直）；他人營運的對等代理用 A2A（水平）。</p><div class="eg"><b>同一代理可同時使用兩種協定</b></div></div><div class="dim" style="--c:#b0518f"><div class="top"><div class="ic">⛓️</div><div><div class="no">10</div></div></div><h3>提示鏈與平行化</h3><div class="en">Prompt Chaining · Parallelization</div><p>鏈：固定有序步驟，輸出餵給下一步；平行：獨立子任務同時執行後彙整。</p></div><div class="dim" style="--c:#c0873b"><div class="top"><div class="ic">🔀</div><div><div class="no">11</div></div></div><h3>路由與評估者</h3><div class="en">Routing · Evaluator</div><p>路由：先分類輸入再選路徑；評估者（reflect-refine）：一個代理產生、另一個依標準評估並精煉。</p></div><div class="dim" style="--c:#3aa0a8"><div class="top"><div class="ic">🎼</div><div><div class="no">12</div></div></div><h3>協調者—工作者</h3><div class="en">Orchestrator-Workers</div><p>中央協調者於執行期規劃步驟、委派並組裝結果；五種模式可在一個系統中各管一個區段。</p><div class="eg"><b>模式是工具箱，不是單選題</b></div></div></div><div class="section-h"><div class="n">✓</div><div><h2>隨堂測驗考點</h2><div class="en">Knowledge Checks</div></div></div><div class="kc"><div class="qcard"><div class="qn">Knowledge Check 1</div><div class="q">客服多數是例行票單、少數開放式複雜案件，應採用哪種自主程度？</div><div class="ans"><div class="ck">✓</div><p><b>B｜混合式</b>：例行走固定路徑，複雜少數交給推理迴圈——自主程度只在需要處升高。</p></div></div><div class="qcard"><div class="qn">Knowledge Check 2</div><div class="q">email 代理要查日曆 API，又要把排程交給另一個團隊的排程代理，該用哪種協定？</div><div class="ans"><div class="ck">✓</div><p><b>A｜日曆用 MCP、排程代理用 A2A</b>：由「誰營運對端」決定。</p></div></div></div><div class="takeaway"><div class="star">⭐</div><div><h3>一句話總結</h3><p>架構是<b>「安排」而非「種類」</b>：自主只給需要的路徑，用 MCP／A2A 依擁有者選協定，再以模式工具箱組裝，並讓<b>人工核准</b>守住外送。</p></div></div><footer>Module 3: Agent Architectures, Interoperability &amp; Workflow Patterns · Agentic AI Foundations</footer></div></body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Module 2 · AWS 上的 Agentic AI</title><style>
+  :root{--navy:#1b2838;--navy2:#243447;--ink:#0f1722;--orange:#ff9900;--orange-d:#e17b00;
+    --teal:#1aa9a3;--teal-d:#128b86;--paper:#f6f8fb;--card:#fff;--line:#e4e9f0;--muted:#5f6b7a;--good:#1f9d61;
+    --sh:0 2px 10px rgba(20,30,45,.06),0 10px 30px rgba(20,30,45,.05);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#2c4a63 100%);
+    color:#fff;border-radius:22px;padding:34px 38px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;
+    background:radial-gradient(circle,rgba(255,153,0,.28),transparent 68%)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--orange);
+    background:rgba(255,153,0,.12);border:1px solid rgba(255,153,0,.35);padding:5px 12px;border-radius:999px}
+  h1{font-size:32px;font-weight:800;margin:14px 0 6px;letter-spacing:-.5px}
+  .hero .sub{font-size:15px;color:#c7d3e0;max-width:780px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    border-radius:10px;padding:8px 14px;font-size:13px;color:#e7eef6}
+  .chip b{color:#fff}
+  .obj{margin-top:14px;font-size:13px;color:#aeb9c7}.obj b{color:#ffcf8a;font-weight:700}
+  .section-h{display:flex;align-items:center;gap:12px;margin:36px 4px 16px}
+  .section-h .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-weight:800;font-size:15px;flex:0 0 auto}
+  .section-h h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
+  .section-h .en{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.05em}
+  .dims{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+  .dim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 15px 14px;
+    box-shadow:var(--sh);border-top:3px solid var(--c)}
+  .dim .top{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+  .dim .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;
+    background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:16px}
+  .dim .no{font-size:11px;font-weight:800;color:var(--c);letter-spacing:.05em}
+  .dim h3{font-size:14.5px;font-weight:800;line-height:1.3}
+  .dim .en{font-size:11px;color:var(--muted);font-weight:600}
+  .dim p{font-size:12.2px;color:#48586a;margin-top:6px}
+  .dim .eg{font-size:11.4px;color:var(--muted);margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+  .dim .eg b{color:#3a4756}
+  .kc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--sh)}
+  .qcard .qn{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--orange-d);text-transform:uppercase}
+  .qcard .q{font-size:13.5px;font-weight:700;margin:6px 0 10px;color:#22303f}
+  .ans{display:flex;gap:9px;align-items:flex-start;background:#edf9f1;border:1px solid #bfe6cf;border-radius:10px;padding:10px 12px}
+  .ans .ck{color:#fff;background:var(--good);width:20px;height:20px;border-radius:50%;
+    display:grid;place-items:center;font-size:12px;flex:0 0 auto;margin-top:1px}
+  .ans p{font-size:12.4px;color:#1d5138}.ans p b{color:#12492e}
+  .takeaway{margin-top:32px;background:linear-gradient(120deg,#fff7ea,#fdeede);
+    border:1px solid #f4d9a8;border-radius:16px;padding:20px 24px;display:flex;gap:15px;align-items:flex-start}
+  .takeaway .star{font-size:26px;line-height:1}
+  .takeaway h3{font-size:15px;font-weight:800;color:var(--orange-d);margin-bottom:4px}
+  .takeaway p{font-size:13.5px;color:#5a4a2e}
+  footer{margin-top:30px;text-align:center;font-size:11.5px;color:var(--muted)}
+  @media(max-width:920px){.dims{grid-template-columns:repeat(2,1fr)}.kc{grid-template-columns:1fr}h1{font-size:25px}}
+  @media(max-width:540px){.dims{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.wrap{max-width:100%}.hero,.dim,.qcard{box-shadow:none}}
+</style></head><body><div class="wrap"><header class="hero"><span class="kicker">◆ Module 2 · Agentic AI Foundations</span><h1>AWS 上的 Agentic AI</h1><div class="sub">Agentic AI on AWS — 三層服務地圖、先採用再自建，並動手做第一個聊天代理。</div><div class="obj"><b>學習目標：</b> 三層產品地圖 · 採用 vs 自建光譜 · Amazon Quick 介紹 · Lab 1</div><div class="hero-meta"><span class="chip">📑 共 <b>25</b> 張投影片</span><span class="chip">🏷️ <b>3</b> 層地圖</span><span class="chip">🧪 含 <b>Lab 1</b>（40 分）</span><span class="chip">✅ <b>2</b> 題知識檢核</span></div></header><div class="section-h"><div class="n">1</div><div><h2>重點概念</h2><div class="en">Key Concepts · 地圖 → 採用 → Quick → Lab 1</div></div></div><div class="dims"><div class="dim" style="--c:#e0568a"><div class="top"><div class="ic">🗺️</div><div><div class="no">01</div></div></div><h3>三層產品組合</h3><div class="en">Three-Tier Portfolio</div><p>以「受眾」而非技術分類：應用程式層、模型與工具層、基礎設施層；MCP/A2A 與安全政策橫跨三層。</p><div class="eg"><b>問：這是給誰用的？</b></div></div><div class="dim" style="--c:#d64545"><div class="top"><div class="ic">🧰</div><div><div class="no">02</div></div></div><h3>第 1 層：應用程式</h3><div class="en">Applications</div><p>設定而非組裝的成品：Amazon Quick（商務使用者）、Kiro（開發者）、AWS Transform、Amazon Connect，另有 AWS Marketplace 夥伴代理。</p><div class="eg"><b>若成品能解決問題，自建不會多得什麼</b></div></div><div class="dim" style="--c:#3b7dd8"><div class="top"><div class="ic">🧱</div><div><div class="no">03</div></div></div><h3>第 2 層：模型與工具</h3><div class="en">Models &amp; Tools</div><p>沒有成品適用時自行組合：Amazon Bedrock、Bedrock AgentCore、Strands Agents SDK、Amazon Nova Act；LangGraph、CrewAI、LlamaIndex 也屬此層。</p><div class="eg"><b>Bedrock 取模型 → Strands 撰寫 → AgentCore 上線</b></div></div><div class="dim" style="--c:#1aa9a3"><div class="top"><div class="ic">⚙️</div><div><div class="no">04</div></div></div><h3>第 3 層：基礎設施</h3><div class="en">Infrastructure</div><p>SageMaker AI、Trainium／Inferentia、GPU——ML 工程師建構與訓練模型的地方，是不同職務而非「進階版」。</p><div class="eg"><b>代理建構者很少需要下到這層</b></div></div><div class="dim" style="--c:#7c6ce0"><div class="top"><div class="ic">⬇️</div><div><div class="no">05</div></div></div><h3>課程路徑由上而下</h3><div class="en">Top-Down Path</div><p>只有在需要更多控制時才往下一層；本課停靠 Quick、Kiro 到建構層，不停靠基礎設施。</p></div><div class="dim" style="--c:#128b86"><div class="top"><div class="ic">⚖️</div><div><div class="no">06</div></div></div><h3>採用 vs 自建光譜</h3><div class="en">Adopt ↔ Build</div><p>左端採用現成代理（快、免維護），右端自建（流程與工具是你的）；通常先採用再自建。</p><div class="eg"><b>先看預建市場，再決定要不要造</b></div></div><div class="dim" style="--c:#e17b00"><div class="top"><div class="ic">🛰️</div><div><div class="no">07</div></div></div><h3>可採用的代理</h3><div class="en">Agents You Can Adopt</div><p>三帶：AWS 前沿代理（Kiro、DevOps、Security、FinOps）、其他 AWS 代理式服務、Marketplace 夥伴代理。</p><div class="eg"><b>所屬頻帶＝誰擁有並維運</b></div></div><div class="dim" style="--c:#1b2838"><div class="top"><div class="ic">⚡</div><div><div class="no">08</div></div></div><h3>Amazon Quick 平台</h3><div class="en">Amazon Quick</div><p>六項能力：Spaces、Chat agents、Quick Research、Quick Sight、Quick Flows、Quick Automate；底下是治理與資料安全。</p><div class="eg"><b>40+ 資料連接器</b></div></div><div class="dim" style="--c:#2e8b57"><div class="top"><div class="ic">🎚️</div><div><div class="no">09</div></div></div><h3>Quick 的自主程度</h3><div class="en">Agency within Quick</div><p>Flows＝低自主（固定路徑）、Chat agents＝居中、Automate＞Flows、Research＝高自主（給目標不給步驟）。</p><div class="eg"><b>Spaces 是知識基礎設施，不算代理</b></div></div><div class="dim" style="--c:#b0518f"><div class="top"><div class="ic">🧪</div><div><div class="no">10</div></div></div><h3>Lab 1：建立聊天代理</h3><div class="en">Lab 1 · Custom Chat Agent</div><p>四步建立、設定並測試自訂聊天代理：導覽與知識來源 5 分、建立與設定 25 分、測試與探索 10 分，共 40 分。</p><div class="eg"><b>第一次動手，約課程第 2 小時</b></div></div></div><div class="section-h"><div class="n">✓</div><div><h2>隨堂測驗考點</h2><div class="en">Knowledge Checks</div></div></div><div class="kc"><div class="qcard"><div class="qn">Knowledge Check 1</div><div class="q">團隊已用 Python 寫好代理，需要託管的正式環境基礎設施，AgentCore 屬於哪一層、服務誰？</div><div class="ans"><div class="ck">✓</div><p><b>A｜模型與工具層，服務代理建構者</b>：用受眾測試即可定位。</p></div></div><div class="qcard"><div class="qn">Knowledge Check 2</div><div class="q">經理只設定目標、不給步驟，期待一份書面彙整，最適合哪個 Quick 能力？</div><div class="ans"><div class="ck">✓</div><p><b>C｜Quick Research</b>：自行規劃調查並綜整結果。</p></div></div></div><div class="takeaway"><div class="star">⭐</div><div><h3>一句話總結</h3><p><b>先用地圖定位角色、先採用再自建</b>；只有成品不夠用時才往下一層組合元件。</p></div></div><footer>Module 2: Agentic AI on AWS · Agentic AI Foundations</footer></div></body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Module 7 · 課程總結與學習路徑</title><style>
+  :root{--navy:#1b2838;--navy2:#243447;--ink:#0f1722;--orange:#ff9900;--orange-d:#e17b00;
+    --teal:#1aa9a3;--teal-d:#128b86;--paper:#f6f8fb;--card:#fff;--line:#e4e9f0;--muted:#5f6b7a;--good:#1f9d61;
+    --sh:0 2px 10px rgba(20,30,45,.06),0 10px 30px rgba(20,30,45,.05);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#2c4a63 100%);
+    color:#fff;border-radius:22px;padding:34px 38px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;
+    background:radial-gradient(circle,rgba(255,153,0,.28),transparent 68%)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--orange);
+    background:rgba(255,153,0,.12);border:1px solid rgba(255,153,0,.35);padding:5px 12px;border-radius:999px}
+  h1{font-size:32px;font-weight:800;margin:14px 0 6px;letter-spacing:-.5px}
+  .hero .sub{font-size:15px;color:#c7d3e0;max-width:780px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    border-radius:10px;padding:8px 14px;font-size:13px;color:#e7eef6}
+  .chip b{color:#fff}
+  .obj{margin-top:14px;font-size:13px;color:#aeb9c7}.obj b{color:#ffcf8a;font-weight:700}
+  .section-h{display:flex;align-items:center;gap:12px;margin:36px 4px 16px}
+  .section-h .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-weight:800;font-size:15px;flex:0 0 auto}
+  .section-h h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
+  .section-h .en{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.05em}
+  .dims{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+  .dim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 15px 14px;
+    box-shadow:var(--sh);border-top:3px solid var(--c)}
+  .dim .top{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+  .dim .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;
+    background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:16px}
+  .dim .no{font-size:11px;font-weight:800;color:var(--c);letter-spacing:.05em}
+  .dim h3{font-size:14.5px;font-weight:800;line-height:1.3}
+  .dim .en{font-size:11px;color:var(--muted);font-weight:600}
+  .dim p{font-size:12.2px;color:#48586a;margin-top:6px}
+  .dim .eg{font-size:11.4px;color:var(--muted);margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+  .dim .eg b{color:#3a4756}
+  .kc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--sh)}
+  .qcard .qn{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--orange-d);text-transform:uppercase}
+  .qcard .q{font-size:13.5px;font-weight:700;margin:6px 0 10px;color:#22303f}
+  .ans{display:flex;gap:9px;align-items:flex-start;background:#edf9f1;border:1px solid #bfe6cf;border-radius:10px;padding:10px 12px}
+  .ans .ck{color:#fff;background:var(--good);width:20px;height:20px;border-radius:50%;
+    display:grid;place-items:center;font-size:12px;flex:0 0 auto;margin-top:1px}
+  .ans p{font-size:12.4px;color:#1d5138}.ans p b{color:#12492e}
+  .takeaway{margin-top:32px;background:linear-gradient(120deg,#fff7ea,#fdeede);
+    border:1px solid #f4d9a8;border-radius:16px;padding:20px 24px;display:flex;gap:15px;align-items:flex-start}
+  .takeaway .star{font-size:26px;line-height:1}
+  .takeaway h3{font-size:15px;font-weight:800;color:var(--orange-d);margin-bottom:4px}
+  .takeaway p{font-size:13.5px;color:#5a4a2e}
+  footer{margin-top:30px;text-align:center;font-size:11.5px;color:var(--muted)}
+  @media(max-width:920px){.dims{grid-template-columns:repeat(2,1fr)}.kc{grid-template-columns:1fr}h1{font-size:25px}}
+  @media(max-width:540px){.dims{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.wrap{max-width:100%}.hero,.dim,.qcard{box-shadow:none}}
+</style></head><body><div class="wrap"><header class="hero"><span class="kicker">◆ Module 7 · Agentic AI Foundations</span><h1>課程總結與學習路徑</h1><div class="sub">Course Wrap-Up — 回顧一天的旅程，帶走四項原則並規劃下一步。</div><div class="obj"><b>學習目標：</b> 回顧四個模組 · 四項原則 · 依角色選課 · 自學資源與認證</div><div class="hero-meta"><span class="chip">📑 共 <b>16</b> 張投影片</span><span class="chip">🧭 <b>4</b> 項原則</span><span class="chip">🎓 <b>3</b> 條角色路徑</span><span class="chip">⏱ 約 <b>15</b> 分鐘</span></div></header><div class="section-h"><div class="n">1</div><div><h2>重點概念</h2><div class="en">Key Concepts · 回顧 → 原則 → 下一步</div></div></div><div class="dims"><div class="dim" style="--c:#e0568a"><div class="top"><div class="ic">🏁</div><div><div class="no">01</div></div></div><h3>完成的旅程</h3><div class="en">Lessons Completed</div><p>概念（M1）→ AWS 地圖與 Lab 1（M2）→ 設計 email 代理（M3）→ Kiro、Strands 與 AgentCore（M4–M6）。</p><div class="eg"><b>設計、建構、並看它執行</b></div></div><div class="dim" style="--c:#d64545"><div class="top"><div class="ic">🎚️</div><div><div class="no">02</div></div></div><h3>原則 1：匹配自主程度</h3><div class="en">Match Agency</div><p>依任務複雜度給予自主，不多給。</p></div><div class="dim" style="--c:#3b7dd8"><div class="top"><div class="ic">🏗️</div><div><div class="no">03</div></div></div><h3>原則 2：先加結構再擴展</h3><div class="en">Add Structure Before Scale</div><p>規格、模式與核准關卡先到位，再擴大規模。</p></div><div class="dim" style="--c:#1aa9a3"><div class="top"><div class="ic">🛒</div><div><div class="no">04</div></div></div><h3>原則 3：先採用再自建</h3><div class="en">Adopt Before You Build</div><p>先檢視預建與 Marketplace 選項，再決定自建。</p></div><div class="dim" style="--c:#7c6ce0"><div class="top"><div class="ic">🚀</div><div><div class="no">05</div></div></div><h3>原則 4：從一開始為正式環境而建</h3><div class="en">Build for Production</div><p>身分、政策、記憶與可觀測性不是事後補丁。</p></div><div class="dim" style="--c:#128b86"><div class="top"><div class="ic">🗺️</div><div><div class="no">06</div></div></div><h3>地圖的解答</h3><div class="en">Landscape, Resolved</div><p>回到起點的三層地圖，只留下本課實際用到的服務。</p></div><div class="dim" style="--c:#e17b00"><div class="top"><div class="ic">👥</div><div><div class="no">07</div></div></div><h3>依角色選下一門課</h3><div class="en">Next Course by Role</div><p>商務使用者：Amazon Quick 進階（1 天）；開發者：Spec-Driven Development with Kiro（2 天）；架構師：Building Agentic AI with Amazon Bedrock AgentCore（1 天，以本課為建議先修）。</p></div><div class="dim" style="--c:#1b2838"><div class="top"><div class="ic">📚</div><div><div class="no">08</div></div></div><h3>自學資源</h3><div class="en">Self-Study</div><p>Skill Builder 的 agentic AI 學習路徑、AWS Builder Labs、Prescriptive Guidance 系列等。</p></div><div class="dim" style="--c:#2e8b57"><div class="top"><div class="ic">🏅</div><div><div class="no">09</div></div></div><h3>AWS 認證層級</h3><div class="en">Certification Levels</div><p>五個層級，由基礎（Foundational）起；備考四步驟與報名說明。</p></div><div class="dim" style="--c:#b0518f"><div class="top"><div class="ic">✍️</div><div><div class="no">10</div></div></div><h3>反思與討論</h3><div class="en">Reflect &amp; Discuss</div><p>三個提示：承諾探索一件事、調查一個用例，並寫下個人行動計畫（5 分鐘）。</p></div></div><div class="takeaway"><div class="star">⭐</div><div><h3>一句話總結</h3><p><b>匹配自主、先加結構、先採用再自建、為正式環境而建</b>——帶著這四項原則，依角色選下一門課。</p></div></div><footer>Module 7: Course Wrap-Up and Learning Path · Agentic AI Foundations</footer></div></body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Module 1 · 理解 Agentic AI</title><style>
+  :root{--navy:#1b2838;--navy2:#243447;--ink:#0f1722;--orange:#ff9900;--orange-d:#e17b00;
+    --teal:#1aa9a3;--teal-d:#128b86;--paper:#f6f8fb;--card:#fff;--line:#e4e9f0;--muted:#5f6b7a;--good:#1f9d61;
+    --sh:0 2px 10px rgba(20,30,45,.06),0 10px 30px rgba(20,30,45,.05);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#2c4a63 100%);
+    color:#fff;border-radius:22px;padding:34px 38px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;
+    background:radial-gradient(circle,rgba(255,153,0,.28),transparent 68%)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--orange);
+    background:rgba(255,153,0,.12);border:1px solid rgba(255,153,0,.35);padding:5px 12px;border-radius:999px}
+  h1{font-size:32px;font-weight:800;margin:14px 0 6px;letter-spacing:-.5px}
+  .hero .sub{font-size:15px;color:#c7d3e0;max-width:780px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    border-radius:10px;padding:8px 14px;font-size:13px;color:#e7eef6}
+  .chip b{color:#fff}
+  .obj{margin-top:14px;font-size:13px;color:#aeb9c7}.obj b{color:#ffcf8a;font-weight:700}
+  .section-h{display:flex;align-items:center;gap:12px;margin:36px 4px 16px}
+  .section-h .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-weight:800;font-size:15px;flex:0 0 auto}
+  .section-h h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
+  .section-h .en{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.05em}
+  .dims{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+  .dim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 15px 14px;
+    box-shadow:var(--sh);border-top:3px solid var(--c)}
+  .dim .top{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+  .dim .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;
+    background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:16px}
+  .dim .no{font-size:11px;font-weight:800;color:var(--c);letter-spacing:.05em}
+  .dim h3{font-size:14.5px;font-weight:800;line-height:1.3}
+  .dim .en{font-size:11px;color:var(--muted);font-weight:600}
+  .dim p{font-size:12.2px;color:#48586a;margin-top:6px}
+  .dim .eg{font-size:11.4px;color:var(--muted);margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+  .dim .eg b{color:#3a4756}
+  .kc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--sh)}
+  .qcard .qn{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--orange-d);text-transform:uppercase}
+  .qcard .q{font-size:13.5px;font-weight:700;margin:6px 0 10px;color:#22303f}
+  .ans{display:flex;gap:9px;align-items:flex-start;background:#edf9f1;border:1px solid #bfe6cf;border-radius:10px;padding:10px 12px}
+  .ans .ck{color:#fff;background:var(--good);width:20px;height:20px;border-radius:50%;
+    display:grid;place-items:center;font-size:12px;flex:0 0 auto;margin-top:1px}
+  .ans p{font-size:12.4px;color:#1d5138}.ans p b{color:#12492e}
+  .takeaway{margin-top:32px;background:linear-gradient(120deg,#fff7ea,#fdeede);
+    border:1px solid #f4d9a8;border-radius:16px;padding:20px 24px;display:flex;gap:15px;align-items:flex-start}
+  .takeaway .star{font-size:26px;line-height:1}
+  .takeaway h3{font-size:15px;font-weight:800;color:var(--orange-d);margin-bottom:4px}
+  .takeaway p{font-size:13.5px;color:#5a4a2e}
+  footer{margin-top:30px;text-align:center;font-size:11.5px;color:var(--muted)}
+  @media(max-width:920px){.dims{grid-template-columns:repeat(2,1fr)}.kc{grid-template-columns:1fr}h1{font-size:25px}}
+  @media(max-width:540px){.dims{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.wrap{max-width:100%}.hero,.dim,.qcard{box-shadow:none}}
+</style></head><body><div class="wrap"><header class="hero"><span class="kicker">◆ Module 1 · Agentic AI Foundations</span><h1>理解 Agentic AI</h1><div class="sub">Understanding Agentic AI — 從 LLM 的限制出發，理解代理如何一步步被「工程化」出來。</div><div class="obj"><b>學習目標：</b> LLM 能力與五項限制 · 四項使能創新 · 四個演進階段 · 代理的組成與類型</div><div class="hero-meta"><span class="chip">📑 共 <b>43</b> 張投影片</span><span class="chip">🧠 <b>5</b> 項 LLM 限制</span><span class="chip">🔧 <b>4</b> 項創新</span><span class="chip">✅ <b>3</b> 題知識檢核</span><span class="chip">⏱ 約 <b>55</b> 分鐘</span></div></header><div class="section-h"><div class="n">1</div><div><h2>重點概念</h2><div class="en">Key Concepts · 限制 → 創新 → 演進 → 組成</div></div></div><div class="dims"><div class="dim" style="--c:#e0568a"><div class="top"><div class="ic">💬</div><div><div class="no">01</div></div></div><h3>LLM 擅長什麼</h3><div class="en">What LLMs Do Well</div><p>LLM 是以大量文字訓練的基礎模型，強項是理解與生成、模式辨識，以及把文字映射成文字。</p><div class="eg"><b>起草、摘要、翻譯</b></div></div><div class="dim" style="--c:#d64545"><div class="top"><div class="ic">🚗</div><div><div class="no">02</div></div></div><h3>組合謬誤</h3><div class="en">Fallacy of Composition</div><p>元件有能力不等於系統有能力——就像引擎不是一輛車；強大的模型不等於完整的系統。</p></div><div class="dim" style="--c:#3b7dd8"><div class="top"><div class="ic">🧱</div><div><div class="no">03</div></div></div><h3>限制 1–3：記憶與行動</h3><div class="en">Memory · Persistence · Action</div><p>脈絡窗口是固定預算、對話結束即歸零、模型只能讀寫文字而不能行動（read-only intelligence）。</p><div class="eg"><b>能寫出完美回信，卻無法寄出、歸檔或確認</b></div></div><div class="dim" style="--c:#1aa9a3"><div class="top"><div class="ic">🔍</div><div><div class="no">04</div></div></div><h3>限制 4–5：驗證與骨架</h3><div class="en">Verification · Scaffolding</div><p>無法自我驗證（幻覺、錯誤沿多步傳遞），也沒有內建的編排、工具管理、記憶與安全控制。</p><div class="eg"><b>流暢 ≠ 正確</b></div></div><div class="dim" style="--c:#7c6ce0"><div class="top"><div class="ic">🛠️</div><div><div class="no">05</div></div></div><h3>工具使用</h3><div class="en">Tool Use / Function Calling</div><p>模型「請求」呼叫工具、由系統代碼實際執行並回傳結果；模型自己不執行任何事。</p><div class="eg"><b>八步來回：User → Agent code → Model</b></div></div><div class="dim" style="--c:#128b86"><div class="top"><div class="ic">🔄</div><div><div class="no">06</div></div></div><h3>代理迴圈</h3><div class="en">The Agentic Loop</div><p>Reason（決定下一步）→ Act（呼叫工具）→ Observe（讀取結果）循環，直到完成。</p><div class="eg"><b>模型在迴圈中心，工具與記憶在邊界外</b></div></div><div class="dim" style="--c:#e17b00"><div class="top"><div class="ic">🧩</div><div><div class="no">07</div></div></div><h3>進階推理與規劃</h3><div class="en">Reasoning &amp; Planning</div><p>思維鏈、任務分解、情境感知規劃、自我修正，共同讓多步驟工作更可靠。</p><div class="eg"><b>一個更長的提示不能取代計畫</b></div></div><div class="dim" style="--c:#1b2838"><div class="top"><div class="ic">🗄️</div><div><div class="no">08</div></div></div><h3>記憶外部化</h3><div class="en">Memory Beyond the Window</div><p>知識存放在模型之外，只檢索相關片段進入脈絡——同時補上「窗口」與「持久」兩個缺口。</p></div><div class="dim" style="--c:#2e8b57"><div class="top"><div class="ic">🏗️</div><div><div class="no">09</div></div></div><h3>框架與協定</h3><div class="en">Frameworks &amp; Protocols</div><p>框架把能力打包進代理內部；協定（MCP、A2A）標準化代理對外連接的方式。</p><div class="eg"><b>你不必自己造的鷹架</b></div></div><div class="dim" style="--c:#b0518f"><div class="top"><div class="ic">📈</div><div><div class="no">10</div></div></div><h3>四階段演進</h3><div class="en">Four Stages of Evolution</div><p>傳統自動化 → 生成式 AI 助理 → 生成式 AI 代理 → agentic AI 系統；人類監督遞減、角色由「編寫規則」轉為「治理邊界」。</p><div class="eg"><b>Stage 3 依請求回應；Stage 4 主動修復</b></div></div><div class="dim" style="--c:#c0873b"><div class="top"><div class="ic">👁️</div><div><div class="no">11</div></div></div><h3>代理三要素</h3><div class="en">Observe · Reason · Act</div><p>眼（輸入通道）、腦（推理）、手（行動）構成一個循環；可由事件觸發、工具輪詢，或兩者混合。</p><div class="eg"><b>事件驅動：票單到達即叫醒代理</b></div></div><div class="dim" style="--c:#3aa0a8"><div class="top"><div class="ic">🪜</div><div><div class="no">12</div></div></div><h3>自主程度光譜</h3><div class="en">Agent Types &amp; Agency</div><p>五級由簡單反射到學習型代理；現代 LLM 代理位於上三級。自主性（Autonomy）、目標導向、感知與理性是核心特徵。</p><div class="eg"><b>Fixed steps → 自訂步驟 → 自設目標</b></div></div></div><div class="section-h"><div class="n">✓</div><div><h2>隨堂測驗考點</h2><div class="en">Knowledge Checks</div></div></div><div class="kc"><div class="qcard"><div class="qn">Knowledge Check 1</div><div class="q">一個獨立模型不會記得先前對話，哪項創新補上這個缺口？</div><div class="ans"><div class="ck">✓</div><p><b>C｜超越脈絡窗口的記憶</b>：把知識存在窗口之外，再以檢索帶回。</p></div></div><div class="qcard"><div class="qn">Knowledge Check 2</div><div class="q">維運團隊從「依請求修復」改為「自主修復」，最大的改變是？</div><div class="ans"><div class="ck">✓</div><p><b>D｜團隊設定哪些修復在界線之內</b>：監督轉為治理，而不是消失。</p></div></div><div class="qcard"><div class="qn">Knowledge Check 3</div><div class="q">代理在沒有任何執行個體時收到新票單，必須發生什麼？</div><div class="ans"><div class="ck">✓</div><p><b>B｜必須有事件去叫醒（invoke）代理</b>：事件驅動調用可啟動尚未執行的代理。</p></div></div></div><div class="takeaway"><div class="star">⭐</div><div><h3>一句話總結</h3><p>模型本身並沒有變成代理——是<b>每一項缺口被各自工程化補上</b>；缺哪一塊就補哪一塊，而不是換更大的模型。</p></div></div><footer>Module 1: Understanding Agentic AI · Agentic AI Foundations</footer></div></body></html>
