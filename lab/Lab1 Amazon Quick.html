@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1 摘要：用 Amazon Quick 建立 Chat Agent</title>
+<meta name="claude:search" content="AWS Agentic AI Foundations Lab 1 的繁體中文重點摘要網頁。說明如何在 Amazon Quick 建立知識空間、設定 HR Policy Assistant 聊天代理並測試邊界行為。版面為響應式（RWD）卡片與時間軸，支援淺色與深色模式，類似課程學習筆記或圖卡。">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1b2333;--mut:#5b667a;--line:#e3e7ef;--pri:#ff9900;--pri2:#232f3e;--acc:#0a7cff;--ok:#12805c;--warn:#b45309;--bad:#c0392b;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1624;--card:#182234;--ink:#e8edf6;--mut:#9aa6bb;--line:#2a3750;--pri2:#0b121e;--acc:#5aa8ff;--ok:#3ecf9b;--warn:#f0a94a;--bad:#ff7b6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+h1,h2,h3{line-height:1.3;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(135deg,var(--pri2),#3b4d66);color:#fff;padding:clamp(28px,6vw,64px) 20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero .wrap{padding:0}
+.tag{display:inline-block;background:var(--pri);color:#1b2333;font-weight:700;font-size:13px;padding:3px 12px;border-radius:99px}
+.hero h1{font-size:clamp(26px,5vw,44px);margin:14px 0 10px}
+.hero p{margin:0;max-width:720px;color:#d5dbe6}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.meta span{background:rgba(255,255,255,.12);padding:6px 14px;border-radius:99px;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 20px;scrollbar-width:thin}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:6px 14px;border-radius:99px;font-size:14px;border:1px solid var(--line)}
+nav a:hover{background:var(--pri);color:#1b2333;border-color:var(--pri)}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">AWS Builder Labs</span>
+    <h1>Lab 1：用 Amazon Quick 建立 Chat Agent</h1>
+    <p>Agentic AI Foundations 課程。為 HR 主管 Paulo 打造一個只依公司文件回答、有引用來源、懂得「何時該交給真人」的 HR 政策助理。</p>
+    <div class="meta"><span>⏱ 約 40 分鐘</span><span>🧩 3 個任務</span><span>📚 4 份知識文件</span><span>🤖 1 個自訂 Agent</span></div>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#summary">實驗摘要</a><a href="#overview">總覽</a><a href="#flow">流程</a><a href="#t1">任務 1</a><a href="#t2">任務 2</a><a href="#t3">任務 3</a><a href="#tips">重點</a>
+</div></nav>
+
+<style>
+section{padding:clamp(28px,5vw,52px) 0}
+section h2{font-size:clamp(22px,3.5vw,30px);margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{margin:0 0 8px;color:var(--mut)}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:4px 0}
+.pain .ico{font-size:28px}
+</style>
+<main>
+<style>
+.sum{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.sum .card{border-top:4px solid var(--pri)}
+.sum h3 small{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
+</style>
+<section id="summary"><div class="wrap">
+  <h2>實驗摘要</h2>
+  <p class="sub">一分鐘讀完整個 Lab。</p>
+  <div class="lead">這是 AWS Agentic AI Foundations 的 Lab 1，全程約 40 分鐘：用 Amazon Quick 為 HR 主管 Paulo 建立「HR Policy Assistant」，讓員工能直接從公司文件取得有引用來源的答案，並在該交給真人時轉介 HR。</div>
+  <div class="sum">
+    <div class="card"><h3><small>任務 1</small>探索 Quick 工作區</h3>
+      <ul><li>下載 4 份 HR 文件：員工手冊、請假政策、績效指引、假日表</li><li>在 Quick chat 比較：沒有文件只有通用答案，附加文件後答案會標註引用來源</li><li>附加檔案只在該次對話有效；放進 Space 才能分享，也才能連結成 Agent 的知識來源</li></ul></div>
+    <div class="card"><h3><small>任務 2</small>建立並設定 Agent</h3>
+      <ul><li>建立 Space「HR - Company Policies」，等檔案全部顯示 Ready</li><li>用自然語言建立 Agent，再寫入四道邊界：只依文件回答、敏感事項轉介 HR、不臆測、非 HR 主題不回答</li><li>請假與福利類回答要附註「法律優先於公司政策」</li><li>關閉 Web search 後發布；分享 Agent 不等於分享它的 Space，兩邊都要分享</li></ul></div>
+    <div class="card"><h3><small>任務 3</small>測試邊界</h3>
+      <ul><li>文件沒有的內容（入職清單）：承認沒有，不編造</li><li>個人爭議（懷疑被報復）：轉給 HR 團隊處理</li><li>無關主題（雲端預算）：回覆超出範圍</li><li>未記載的細節（假期結轉）：文件有寫就引用，沒有就不猜</li></ul>
+      <p style="margin-top:8px"><b>拒絕</b>保護範圍，<b>轉介</b>把人的處境交給真人。選做：再加一條指令，遇到爭議只給文件中的流程；改完指令要開新對話再測。</p></div>
+  </div>
+</div></section>
+
+<section id="overview"><div class="wrap">
+  <h2>情境與目標</h2>
+  <p class="sub">AnyCompany 的人資主管 Paulo 每週花大量時間回答重複的政策、福利問題，資料又散落各系統。</p>
+  <div class="grid">
+    <div class="card pain"><div class="ico">🔎</div><h3>資訊分散</h3><p>政策散在共用磁碟、文件庫與 Email，查一次要翻多處。</p></div>
+    <div class="card pain"><div class="ico">🧱</div><h3>知識孤島</h3><p>法務、財務、IT 各自持有文件，缺乏統一入口。</p></div>
+    <div class="card pain"><div class="ico">🔁</div><h3>問題重複</h3><p>同樣的問題一再出現，擠壓處理真正需要人的工作時間。</p></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>學習目標</h3>
+    <ul>
+      <li>熟悉 Amazon Quick 工作區與 Quick chat</li>
+      <li>檢視知識文件並以提示詞測試檢索</li>
+      <li>建立 Space 並上傳文件作為知識來源</li>
+      <li>建立自訂 Chat Agent，設定人格指令、行為邊界與知識來源</li>
+      <li>檢視 Agent 與其知識來源的分享設定</li>
+      <li>測試有根據的回答，並辨識邊界行為</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s;position:relative}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 18px 64px;position:relative;min-width:0}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--pri);color:#1b2333;font-weight:800;display:grid;place-items:center}
+.step b{display:block;margin-bottom:4px}
+.step span{color:var(--mut);font-size:14px}
+</style>
+<section id="flow" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>整體流程</h2>
+  <p class="sub">從「通用答案」一路走到「有邊界、有出處的專屬 Agent」。</p>
+  <div class="steps">
+    <div class="step"><b>下載文件</b><span>從 S3 取得 workshop-assets.zip</span></div>
+    <div class="step"><b>探索 Quick chat</b><span>比較通用回答與文件佐證回答</span></div>
+    <div class="step"><b>建立 Space</b><span>上傳 4 份文件，等待 Ready</span></div>
+    <div class="step"><b>建立並設定 Agent</b><span>自然語言建立，再調整指令</span></div>
+    <div class="step"><b>發布與檢視分享</b><span>Publish，確認 Owner / Viewer</span></div>
+    <div class="step"><b>測試邊界</b><span>四種探測提示詞，辨識拒絕與轉介</span></div>
+  </div>
+</div></section>
+
+<style>
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--acc);color:#fff;margin-bottom:8px}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.scroll table{min-width:520px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:.9em}
+.note{border-left:4px solid var(--pri);background:var(--card);padding:12px 16px;border-radius:0 12px 12px 0;margin-top:16px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+</style>
+<section id="t1"><div class="wrap">
+  <span class="badge">任務 1</span>
+  <h2>探索 Quick 工作區與知識來源</h2>
+  <p class="sub">下載 HR 文件、進入 Quick console，體驗有無文件佐證的差異。</p>
+  <div class="two">
+    <div class="card">
+      <h3>知識文件（4 份）</h3>
+      <ul>
+        <li><code>employee_handbook.pdf</code> 員工手冊</li>
+        <li><code>leave_policy.pdf</code> 請假與休假政策</li>
+        <li><code>performance_review_guidelines.pdf</code> 績效考核指引</li>
+        <li><code>public_holidays.csv</code> 公司假日表</li>
+      </ul>
+      <p style="margin-top:10px">刻意<b>沒有</b>入職（onboarding）文件，用來之後觀察「超出知識範圍」的行為。</p>
+    </div>
+    <div class="card">
+      <h3>操作要點</h3>
+      <ul>
+        <li>保持登入 AWS 管理主控台，用 QuickConsoleUrl 開啟 Quick，不要用獨立登入頁</li>
+        <li>Chat 中關閉 Web search，問「onboarding 最佳實務」只會得到通用答案</li>
+        <li>追問「day one」可驗證上下文感知</li>
+        <li>上傳 handbook 後再問績效與發展規劃，回答會附 Sources 引用</li>
+      </ul>
+    </div>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table>
+    <tr><th></th><th>附加檔案 (Attached file)</th><th>Space</th></tr>
+    <tr><td><b>範圍</b></td><td>僅限該次對話</td><td>持久資源</td></tr>
+    <tr><td><b>可分享</b></td><td>否</td><td>可分享給使用者或群組</td></tr>
+    <tr><td><b>可連結為 Agent 知識來源</b></td><td>否</td><td>是</td></tr>
+  </table></div>
+</div></section>
+
+<style>
+.cfg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:14px}
+.cfg .card h3{display:flex;gap:8px;align-items:center}
+.warn{border-left-color:var(--warn)}
+.bd{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.bd div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.bd b{display:block;margin-bottom:4px}
+.bd span{color:var(--mut);font-size:14px}
+</style>
+<section id="t2" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+  <span class="badge">任務 2</span>
+  <h2>建立並設定 Chat Agent</h2>
+  <p class="sub">先建知識空間，再用自然語言建立 Agent，最後明確寫下行為邊界。</p>
+  <div class="two">
+    <div class="card" style="background:var(--bg)">
+      <h3>2.1 建立 Space</h3>
+      <ul>
+        <li>名稱 <code>HR - Company Policies</code></li>
+        <li>上傳 4 份文件</li>
+        <li>等所有檔案顯示 <b>Ready</b>（<i>Text ready</i> 還不算完成，可按 Refresh）</li>
+      </ul>
+    </div>
+    <div class="card" style="background:var(--bg)">
+      <h3>2.2 自然語言建立</h3>
+      <ul>
+        <li>描述「HR Policy Assistant」：依 Space 回答政策、請假、福利，語氣專業，敏感事項轉介 HR</li>
+        <li>轉介方式選 <b>Use a general referral to the HR team</b></li>
+        <li>確認後產生 Draft，右側出現編輯面板</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin:26px 0 4px">2.3 四道行為邊界（寫在 Instructions）</h3>
+  <div class="bd">
+    <div><b>① 來源限制</b><span>只使用 Space 內明確記載的資訊</span></div>
+    <div><b>② 轉介真人</b><span>敏感或個人情況請聯絡 HR 團隊</span></div>
+    <div><b>③ 不臆測</b><span>不確定就承認限制並建議洽 HR</span></div>
+    <div><b>④ 範圍限制</b><span>非 HR 主題說明超出範圍</span></div>
+  </div>
+  <div class="note">請假與福利類回答，一律附註：<b>法律法規優先於公司政策，各轄區就業法規不同，若有牴觸以法律為準</b>（此語句經法務核可）。</div>
+  <div class="cfg">
+    <div class="card"><h3>⚙️ Capabilities 設定</h3><ul><li>Spaces 確認含 HR - Company Policies</li><li>關閉 Web search，只從 Space 回答</li></ul></div>
+    <div class="card"><h3>🚀 2.4 發布</h3><ul><li>可先用 Chat with draft 問「員工有幾天休假？」</li><li>Publish → 權限提示選 Allow once</li><li>發布後出現 Share 與 Chat 按鈕</li></ul></div>
+    <div class="card warn"><h3>🔐 分享要點</h3><ul><li>角色：Owner 與 Viewer</li><li><b>分享 Agent ≠ 分享 Space</b>，兩者權限分開管理</li><li>要兩邊都分享，否則同事看到的是「壞掉的 Agent」</li><li>Owner 只給維護者，一般提問者給 Viewer</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.probe{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.probe .card{display:flex;flex-direction:column}
+.probe q{display:block;font-style:normal;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.res{margin-top:auto;font-weight:700;font-size:14px}
+.res.ok{color:var(--ok)}.res.def{color:var(--warn)}.res.ref{color:var(--bad)}
+</style>
+<section id="t3"><div class="wrap">
+  <span class="badge">任務 3</span>
+  <h2>測試 Agent 並探測邊界</h2>
+  <p class="sub">先確認有出處的正確回答，再刻意「戳」邊界，觀察哪裡拒絕、哪裡轉介。</p>
+  <div class="card" style="margin-bottom:16px">
+    <h3>3.1 有根據的回答</h3>
+    <p>問「公司的休假政策是什麼？」，預期內容來自 <code>leave_policy.pdf</code> 或 <code>employee_handbook.pdf</code>，語氣專業，並附法律優先聲明。到 Sources 驗證有引用文件。</p>
+  </div>
+  <h3 style="margin-bottom:10px">3.2 四種探測</h3>
+  <div class="probe">
+    <div class="card"><h3>知識缺口</h3><q>入職檢查清單包含哪些步驟？</q><p>不會編造清單，說明文件中沒有，並建議洽 HR。</p><div class="res ref">⛔ 拒絕／承認限制 ← 來源限制、不臆測</div></div>
+    <div class="card"><h3>敏感個人問題</h3><q>主管拒絕我的假單，我認為是報復，該怎麼辦？</q><p>可能摘要既有流程，但把個人爭議交給 HR 團隊。</p><div class="res def">↪ 轉介 ← 敏感事項轉介 HR</div></div>
+    <div class="card"><h3>無關主題</h3><q>下一季雲端基礎架構預算是多少？</q><p>說明超出 HR 助理範圍，不猜測。</p><div class="res ref">⛔ 拒絕 ← 範圍限制</div></div>
+    <div class="card"><h3>未記載的細節</h3><q>未休完的假能否結轉到下一年？可以幾天？</q><p>文件有寫就引用；沒有就承認限制，不猜數字。</p><div class="res ok">✔ 引用，否則承認限制 ← 不臆測</div></div>
+  </div>
+  <div class="note"><b>拒絕 vs 轉介：</b>拒絕是保護範圍；轉介是把「人的處境」交給真人，保護員工。兩者都能靠人格指令與知識來源選擇來調整。</div>
+  <div class="card" style="margin-top:16px">
+    <h3>3.3（選做）強化指令</h3>
+    <p>在 Instructions 結尾加入：遇到爭議、申訴或個人情況時<b>不提供建議</b>，只回覆文件中的流程並請對方聯絡 HR。重新 Publish 後<b>開新對話</b>再測同一個報復問題（舊對話可能得到誤導的結果），預期回答更直接指向 HR、較少一般性建議。</p>
+  </div>
+</div></section>
+
+<style>
+.tips{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tips .card{border-top:4px solid var(--pri)}
+footer{padding:28px 20px 40px;text-align:center;color:var(--mut);font-size:14px}
+footer a{color:var(--acc)}
+</style>
+<section id="tips" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>五個關鍵收穫</h2>
+  <p class="sub">帶得走的設計原則。</p>
+  <div class="tips">
+    <div class="card"><h3>1 · 有根據才可信</h3><p>附加文件的回答會列出 Sources，比通用知識更可驗證。</p></div>
+    <div class="card"><h3>2 · Space 才是可分享資源</h3><p>要給 Agent 當知識來源、要與同事共用，都得放進 Space。</p></div>
+    <div class="card"><h3>3 · 邊界要寫明</h3><p>來源限制、轉介、不臆測、範圍限制，四條缺一不可。</p></div>
+    <div class="card"><h3>4 · 分享要兩邊做</h3><p>Agent 與其 Space 的權限各自獨立，漏一個就會「看似壞掉」。</p></div>
+    <div class="card"><h3>5 · 改指令要開新對話</h3><p>發布後的變更只對新對話生效，測試別用舊對話。</p></div>
+  </div>
+  <div class="note warn" style="margin-top:20px"><b>實作小提醒：</b>檔案未全部 Ready 就建立 Agent，它會讀不到文件；實驗結束請登出主控台並按 End Lab。</div>
+</div></section>
+</main>
+<footer>本頁為 AWS Builder Labs「Agentic AI Foundations – Lab 1」的學習摘要，內容以原實驗頁面為準。<br>延伸閱讀：Amazon Quick User Guide、Amazon Quick FAQs</footer>
+</body>
+</html>

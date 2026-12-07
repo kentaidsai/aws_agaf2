@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3 摘要：Task 2 建立你的第一個 AI Agent（Strands Agents）</title>
+<meta name="claude:search" content="響應式（RWD）單頁摘要，整理 AWS Agentic AI Foundations Task 2「用 Strands Agents 建立第一個 AI Agent」的六個步驟：建立對話 Agent、加入工具、設定日誌、模型參數與食譜助理。附可複製的程式碼片段與重點觀念。">
+<style>
+:root{--bg:#f2f3f3;--card:#fff;--ink:#16191f;--mute:#545b64;--line:#d5dbdb;--accent:#ec7211;--accent2:#0073bb;--warn:#d13212;--code:#232f3e;--codeink:#f2f3f3}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1b2a;--card:#232f3e;--ink:#f2f3f3;--mute:#aab7b8;--line:#3b4a5c;--accent:#ff9900;--accent2:#4aa3df;--warn:#ff7a59;--code:#161e2d;--codeink:#f2f3f3}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.hero{background:linear-gradient(135deg,#161e2d,#232f3e 60%,#37475a);border-bottom:4px solid #ff9900;color:#fff;padding:clamp(32px,7vw,72px) 0}
+.hero .tag{display:inline-block;font-size:.8rem;letter-spacing:.06em;background:#ff9900;color:#161e2d;font-weight:600;padding:.2rem .7rem;border-radius:99px}
+.hero h1{margin:.6rem 0 .4rem;font-size:clamp(1.6rem,5vw,2.8rem);line-height:1.25}
+.hero p{margin:0;max-width:62ch;opacity:.92}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.meta span{background:rgba(255,255,255,.16);border-radius:10px;padding:.3rem .8rem;font-size:.9rem}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:.4rem;overflow-x:auto;padding-top:.6rem;padding-bottom:.6rem;scrollbar-width:thin}
+nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--mute);padding:.4rem .9rem;border-radius:99px;font-size:.92rem;border:1px solid transparent}
+nav.tabs a:hover{color:var(--ink);border-color:#ff9900}
+</style>
+<body>
+
+<style>
+header.hero{background:linear-gradient(135deg,#161e2d,#232f3e 60%,#37475a);border-bottom:4px solid #ff9900;color:#fff;padding:clamp(32px,7vw,72px) 0}
+.hero .tag{display:inline-block;font-size:.8rem;letter-spacing:.06em;background:#ff9900;color:#161e2d;font-weight:600;padding:.2rem .7rem;border-radius:99px}
+.hero h1{margin:.6rem 0 .4rem;font-size:clamp(1.6rem,5vw,2.8rem);line-height:1.25}
+.hero p{margin:0;max-width:62ch;opacity:.92}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.meta span{background:rgba(255,255,255,.16);border-radius:10px;padding:.3rem .8rem;font-size:.9rem}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:.4rem;overflow-x:auto;padding-top:.6rem;padding-bottom:.6rem;scrollbar-width:thin}
+nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--mute);padding:.4rem .9rem;border-radius:99px;font-size:.92rem;border:1px solid transparent}
+nav.tabs a:hover{color:var(--ink);border-color:#ff9900}
+</style>
+<header class="hero"><div class="wrap">
+<span class="tag">AWS Agentic AI Foundations · Lab 3 · Task 2</span>
+<h1>建立你的第一個 AI Agent</h1>
+<p>用 Strands Agents 框架，從對話 Agent 出發，逐步加入工具、日誌與模型設定，最後做出會上網搜尋的食譜助理 RecipeBot。模型為 Amazon Bedrock 上的 Amazon Nova Lite。</p>
+<div class="meta"><span>🐍 Python Notebook</span><span>🧩 6 個步驟</span><span>🧠 Amazon Nova Lite</span><span>🛠 Strands Agents SDK</span></div>
+</div></header>
+<nav class="tabs"><div class="wrap">
+<a href="#summary">摘要</a><a href="#goals">目標</a><a href="#env">環境</a><a href="#t1">2.1 環境</a><a href="#t2">2.2 第一個 Agent</a><a href="#t3">2.3 工具</a><a href="#t4">2.4 日誌</a><a href="#t5">2.5 模型</a><a href="#t6">2.6 RecipeBot</a><a href="#tips">重點與提醒</a>
+</div></nav>
+<style>
+main{padding:clamp(20px,4vw,40px) 0 60px}
+section{margin-bottom:clamp(28px,5vw,48px);scroll-margin-top:64px}
+h2{font-size:clamp(1.25rem,3vw,1.6rem);margin:0 0 1rem;display:flex;align-items:center;gap:.6rem}
+h2 .n{background:var(--accent);color:#161e2d;font-weight:700;border-radius:10px;min-width:2rem;height:2rem;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;min-width:0}
+.card h3{margin:.1rem 0 .4rem;font-size:1.05rem}
+.card p{margin:0;color:var(--mute);font-size:.95rem}
+.ico{font-size:1.5rem}
+ol.steps{margin:0;padding-left:1.3rem}
+ol.steps li{margin:.35rem 0}
+.note{border-left:4px solid var(--accent2);background:color-mix(in srgb,var(--accent2) 10%,var(--card));padding:.7rem 1rem;border-radius:0 12px 12px 0;margin:.9rem 0;font-size:.93rem}
+.note.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card))}
+.prompt{position:relative;background:var(--code);color:var(--codeink);border-radius:12px;padding:.9rem 4.6rem .9rem 1rem;margin:.7rem 0;font:.88rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.prompt button{position:absolute;top:.5rem;right:.5rem;border:0;background:#ff9900;color:#161e2d;font-weight:600;border-radius:8px;padding:.3rem .7rem;font-size:.8rem;cursor:pointer}
+.sub{font-weight:600;margin:1.1rem 0 .2rem}
+.levels{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));counter-reset:l}
+.levels div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
+.levels b{display:block;color:var(--accent2)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+th,td{padding:.6rem .8rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code{background:color-mix(in srgb,var(--accent) 12%,transparent);padding:.1rem .35rem;border-radius:6px;font-size:.88em}
+footer{border-top:1px solid var(--line);padding:1.4rem 0 2.5rem;color:var(--mute);font-size:.85rem}
+.prompt.code{white-space:pre-wrap;font-size:.84rem}
+</style>
+<main><div class="wrap">
+
+<section id="summary">
+<h2><span class="n">摘</span>實驗摘要</h2>
+<div class="card" style="padding:1.2rem 1.4rem">
+<ul class="steps" style="padding-left:1.2rem;margin:0">
+<li><b>情境：</b>你在 AnyCompany，團隊想了解 AI Agent 如何自動化研究、客服等日常工作，從基礎開始建立。</li>
+<li><b>核心差異：</b>Agent 不只回答問題，還能使用工具、採取行動、朝目標自主運作。</li>
+<li><b>2.1：</b>確認環境已有套件，缺 <code>strands</code> 時才取消註解 <code>%pip install</code>。</li>
+<li><b>2.2：</b>用 <code>Agent(model=..., system_prompt=...)</code> 建立對話 Agent，送出訊息並印出回應。</li>
+<li><b>2.3：</b>加入內建 <code>calculator</code> 與自訂 <code>@tool weather()</code>，觀察 Agent 自行決定用哪個工具；也可用 <code>agent.tool.calculator()</code> 直接呼叫。</li>
+<li><b>2.4：</b>用 Python <code>logging</code> 看 Agent 在背後做了什麼。</li>
+<li><b>2.5：</b>用 <code>BedrockModel</code> 設定模型與 <code>temperature</code>。</li>
+<li><b>2.6：</b>安裝 <code>ddgs</code>，寫 <code>websearch</code> 工具，組成 RecipeBot 並測試。</li>
+</ul>
+</div>
+</section>
+
+<section id="goals">
+<h2><span class="n">★</span>學習目標</h2>
+<div class="grid">
+<div class="card"><div class="ico">💬</div><h3>建立對話 Agent</h3><p>用 system prompt 定義 Agent 的行為與語氣。</p></div>
+<div class="card"><div class="ico">🧰</div><h3>替 Agent 加入工具</h3><p>使用內建工具，並用 <code>@tool</code> 裝飾器自訂工具。</p></div>
+<div class="card"><div class="ico">🔭</div><h3>觀察 Agent 內部</h3><p>設定日誌等級，了解請求如何被處理、工具何時被呼叫。</p></div>
+<div class="card"><div class="ico">🎛</div><h3>調整模型設定</h3><p>用 temperature 控制回答的一致性與創意。</p></div>
+<div class="card"><div class="ico">🍳</div><h3>做出實用 Agent</h3><p>結合網路搜尋，完成能查食譜的助理。</p></div>
+</div>
+</section>
+
+<section id="env">
+<h2><span class="n">⚙</span>使用的元件</h2>
+<div class="tw"><table>
+<tr><th>元件</th><th>用途</th></tr>
+<tr><td>Strands Agents</td><td>建立 Agent 的框架，提供 <code>Agent</code>、<code>@tool</code> 與模型設定。</td></tr>
+<tr><td><code>strands-agents-tools</code></td><td>內建工具集，本實驗用到 <code>calculator</code>（固定 0.8.12 版）。</td></tr>
+<tr><td>Amazon Bedrock</td><td>提供模型服務。</td></tr>
+<tr><td>Amazon Nova Lite</td><td>模型 ID <code>amazon.nova-lite-v1:0</code>，也是 Strands 的預設模型。</td></tr>
+<tr><td>ddgs</td><td>DuckDuckGo 搜尋套件，供 RecipeBot 查詢網路。</td></tr>
+</table></div>
+</section>
+
+<section id="t1">
+<h2><span class="n">1</span>環境設定（Task 2.1）</h2>
+<p>實驗環境已安裝所需套件，所以安裝指令預設是註解狀態，不必執行。</p>
+<ol class="steps">
+<li>先直接往下執行各 cell。</li>
+<li>若出現 <code>No module named 'strands'</code>，移除下面指令前的 <code>#</code> 後執行，再重跑失敗的 cell。</li>
+</ol>
+<div class="prompt code"><span>%pip install strands-agents "strands-agents-tools==0.8.12"</span><button type="button">複製</button></div>
+</section>
+
+<section id="t2">
+<h2><span class="n">2</span>建立第一個 Agent（Task 2.2）</h2>
+<p>Agent 用 Amazon Nova Lite 理解並回應訊息；system prompt 決定它的行為。</p>
+<div class="prompt code"><span>from strands import Agent
+
+agent = Agent(callback_handler=None,
+    model="amazon.nova-lite-v1:0",
+    system_prompt="You are a helpful assistant that provides concise responses."
+)
+
+response = agent("Hello! Tell me a joke.")
+print(response)</span><button type="button">複製</button></div>
+<div class="note"><code>callback_handler=None</code> 會關閉串流輸出，所以回應要靠 <code>print(response)</code> 看。Strands 預設就使用 Bedrock 上的 Nova Lite。</div>
+</section>
+
+<section id="t3">
+<h2><span class="n">3</span>為 Agent 加入工具（Task 2.3）</h2>
+<div class="levels">
+<div><b>內建工具</b><code>calculator</code>，由 Strands SDK 提供。</div>
+<div><b>自訂工具</b>用 <code>@tool</code> 裝飾器把函式變成工具，docstring 就是工具說明。</div>
+<div><b>Agent 自行選擇</b>你只提問，由 Agent 判斷要用哪些工具、什麼順序。</div>
+</div>
+<div class="sub">3.1 兩個工具一起用</div>
+<div class="prompt code"><span>from strands import Agent, tool
+from strands_tools import calculator
+
+@tool
+def weather():
+    """Get current weather information"""
+    return "Sunny and 0 degree Celsius"
+
+agent_with_tools = Agent(callback_handler=None,
+    model="amazon.nova-lite-v1:0",
+    tools=[calculator, weather],
+    system_prompt="You are a helpful assistant. You can do math calculations and use the weather tool to tell the weather."
+)
+
+response = agent_with_tools("What is the weather in Seattle in Fahrenheit?")
+print(response)</span><button type="button">複製</button></div>
+<ol class="steps">
+<li>這個問題需要兩步：先用 <code>weather</code> 取得攝氏溫度，再用 <code>calculator</code> 換算成華氏。</li>
+<li>換成 <code>"What is 25 * 4 + 18?"</code> 時，Agent 只會用 <code>calculator</code>。</li>
+</ol>
+<div class="note"><code>weather</code> 是示範用的假工具，永遠回傳晴天。使用 calculator 時輸出可能出現 <b>DEPRECATION WARNING</b>，這在實驗環境是預期的，可忽略。原 notebook 字串寫成 <code>O degree</code>（英文字母 O），這裡改為數字 0。</div>
+<div class="sub">3.2 直接呼叫工具</div>
+<p>用 <code>agent.tool.工具名()</code> 繞過 Agent 的語言處理與工具選擇，適合測試或你確定要用哪個工具時。</p>
+<div class="prompt code"><span>result = agent_with_tools.tool.calculator(expression="2 + 3 * 4")
+print(f"Calculator result: {result}")</span><button type="button">複製</button></div>
+</section>
+
+<section id="t4">
+<h2><span class="n">4</span>設定日誌（Task 2.4）</h2>
+<p>Strands 使用標準的 Python <code>logging</code>，調整等級就能看到 Agent 如何處理請求與使用工具。</p>
+<div class="prompt code"><span>import logging
+logging.getLogger("strands").setLevel(logging.INFO)
+
+logging.basicConfig(
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+    level=logging.INFO,
+    handlers=[logging.StreamHandler()]
+)</span><button type="button">複製</button></div>
+<div class="note">等級越細（如 DEBUG）資訊越多；INFO 適合看整體流程。原 notebook 註解寫「console 與檔案」，實際只輸出到 console。</div>
+</section>
+
+<section id="t5">
+<h2><span class="n">5</span>模型設定（Task 2.5）</h2>
+<p>用 <code>BedrockModel</code> 指定模型並調整參數，再交給 Agent。</p>
+<div class="prompt code"><span>from strands.models import BedrockModel
+
+custom_model = BedrockModel(
+    model_id="amazon.nova-lite-v1:0",
+    temperature=0.3
+)
+custom_agent = Agent(callback_handler=None, model=custom_model)</span><button type="button">複製</button></div>
+<div class="tw" style="margin-top:.8rem"><table>
+<tr><th>Temperature</th><th>效果</th></tr>
+<tr><td>較低（如 0.3）</td><td>回答更一致、可預測</td></tr>
+<tr><td>較高</td><td>回答更有創意、更多變</td></tr>
+</table></div>
+</section>
+
+<section id="t6">
+<h2><span class="n">6</span>食譜助理 RecipeBot（Task 2.6）</h2>
+<div class="sub">6.1 安裝搜尋套件</div>
+<div class="prompt code"><span>%pip install ddgs</span><button type="button">複製</button></div>
+<div class="sub">6.2 建立網路搜尋工具</div>
+<div class="prompt code"><span>from strands import Agent, tool
+from ddgs import DDGS
+
+@tool
+def websearch(keywords: str, max_results: int = 3) -&gt; str:
+    """Search the web for information.
+    Args:
+        keywords (str): What to search for
+        max_results (int): How many results to return
+    Returns:
+        Search results as text
+    """
+    try:
+        results = DDGS().text(keywords, max_results=max_results)
+        return results if results else "No results found."
+    except Exception as e:
+        return f"Search error: {e}"</span><button type="button">複製</button></div>
+<div class="sub">6.3 建立並測試 Agent</div>
+<div class="prompt code"><span>recipe_agent = Agent(callback_handler=None,
+    model="amazon.nova-lite-v1:0",
+    system_prompt="""You are RecipeBot, a helpful cooking assistant.
+    Help users find recipes and answer cooking questions.
+    Use the websearch tool to find recipes and cooking information.""",
+    tools=[websearch]
+)
+
+response = recipe_agent("Suggest a simple recipe with chicken and broccoli.")
+print(response)</span><button type="button">複製</button></div>
+<div class="note">Agent 會自行判斷要搜尋什麼，再把結果整理成食譜建議。搜尋失敗時工具回傳錯誤訊息，Agent 仍能繼續回應。</div>
+<div class="note warn"><b>小提醒：</b><code>websearch</code> 宣告回傳 <code>str</code>，實際回傳的是 list；模型通常讀得懂，但正式使用建議轉成文字。DuckDuckGo 搜尋可能被限流。</div>
+</section>
+
+<section id="tips">
+<h2><span class="n">✓</span>重點與提醒</h2>
+<div class="grid">
+<div class="card"><h3>Agent ≠ 一般 LLM</h3><p>Agent 能使用工具並採取行動，而不只是回答問題。</p></div>
+<div class="card"><h3>工具由 Agent 選擇</h3><p>提供工具與清楚的 system prompt，Agent 自行決定何時用、怎麼組合。</p></div>
+<div class="card"><h3>docstring 就是說明書</h3><p>自訂工具的函式說明與參數註解，會影響模型是否用對工具。</p></div>
+<div class="card"><h3>先看日誌再除錯</h3><p>行為不如預期時，開日誌看請求與工具呼叫過程。</p></div>
+</div>
+<div class="sub">自己試試看</div>
+<ul class="steps" style="padding-left:1.3rem">
+<li>修改 system prompt，做出不同用途的 Agent。</li>
+<li>為團隊需求建立自訂工具。</li>
+<li>試不同模型設定，觀察對行為的影響。</li>
+</ul>
+<div class="note"><b>結束：</b>關閉 notebook，繼續進行 Conclusion。</div>
+</section>
+
+</div></main>
+<footer><div class="wrap">本頁為學習摘要，內容整理自 AWS Agentic AI Foundations「Task 2: Build your first AI agent」notebook，細節以原 notebook 為準。程式碼為重點節錄，並已修正天氣字串筆誤。</div></footer>
+
+<script>
+document.querySelectorAll('.prompt button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.parentNode.querySelector('span').textContent;
+    try{navigator.clipboard.writeText(t).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1500)},function(){b.textContent='請手動複製'})}catch(e){b.textContent='請手動複製'}
+  });
+});
+</script>
+</body>
+</html>

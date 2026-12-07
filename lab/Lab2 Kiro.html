@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2 摘要：使用 Kiro 加速軟體開發</title>
+<meta name="claude:search" content="響應式（RWD）單頁摘要，整理 AWS 實驗 Lab 2「使用 Kiro 加速軟體開發」的目標、四個任務步驟、關鍵提示詞與重點觀念。可在手機與桌機閱讀，附有任務分頁切換與提示詞複製按鈕。類似課程筆記或實驗速查卡。">
+<style>
+:root{--bg:#f2f3f3;--card:#fff;--ink:#16191f;--mute:#545b64;--line:#d5dbdb;--accent:#ec7211;--accent2:#0073bb;--warn:#d13212;--code:#232f3e;--codeink:#f2f3f3}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1b2a;--card:#232f3e;--ink:#f2f3f3;--mute:#aab7b8;--line:#3b4a5c;--accent:#ff9900;--accent2:#4aa3df;--warn:#ff7a59;--code:#161e2d;--codeink:#f2f3f3}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.hero{background:linear-gradient(135deg,#161e2d,#232f3e 60%,#37475a);border-bottom:4px solid #ff9900;color:#fff;padding:clamp(32px,7vw,72px) 0}
+.hero .tag{display:inline-block;font-size:.8rem;letter-spacing:.06em;background:#ff9900;color:#161e2d;font-weight:600;padding:.2rem .7rem;border-radius:99px}
+.hero h1{margin:.6rem 0 .4rem;font-size:clamp(1.6rem,5vw,2.8rem);line-height:1.25}
+.hero p{margin:0;max-width:62ch;opacity:.92}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.meta span{background:rgba(255,255,255,.16);border-radius:10px;padding:.3rem .8rem;font-size:.9rem}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:.4rem;overflow-x:auto;padding-top:.6rem;padding-bottom:.6rem;scrollbar-width:thin}
+nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--mute);padding:.4rem .9rem;border-radius:99px;font-size:.92rem;border:1px solid transparent}
+nav.tabs a:hover{color:var(--ink);border-color:#ff9900}
+</style>
+<header class="hero"><div class="wrap">
+<span class="tag">AWS Agentic AI Foundations · Lab 2</span>
+<h1>使用 Kiro 加速軟體開發</h1>
+<p>Kiro 是 AWS 打造、以 Code OSS（VS Code 開源基底）為本的 AI IDE。本實驗帶你從「聊天」到「行內建議」再到「交付目標給代理」，體驗三層協作方式。</p>
+<div class="meta"><span>⏱ 45 分鐘</span><span>💳 約 3 個 Kiro credits</span><span>🐍 Python 基礎即可</span><span>🖥 EC2 Windows + Amazon DCV</span></div>
+</div></header>
+<nav class="tabs"><div class="wrap">
+<a href="#summary">摘要</a><a href="#goals">目標</a><a href="#env">環境</a><a href="#t1">任務 1</a><a href="#t2">任務 2</a><a href="#t3">任務 3</a><a href="#t4">任務 4</a><a href="#tips">重點與提醒</a>
+</div></nav>
+
+<style>
+main{padding:clamp(20px,4vw,40px) 0 60px}
+section{margin-bottom:clamp(28px,5vw,48px);scroll-margin-top:64px}
+h2{font-size:clamp(1.25rem,3vw,1.6rem);margin:0 0 1rem;display:flex;align-items:center;gap:.6rem}
+h2 .n{background:var(--accent);color:#161e2d;font-weight:700;border-radius:10px;min-width:2rem;height:2rem;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;min-width:0}
+.card h3{margin:.1rem 0 .4rem;font-size:1.05rem}
+.card p{margin:0;color:var(--mute);font-size:.95rem}
+.ico{font-size:1.5rem}
+ol.steps{margin:0;padding-left:1.3rem}
+ol.steps li{margin:.35rem 0}
+.note{border-left:4px solid var(--accent2);background:color-mix(in srgb,var(--accent2) 10%,var(--card));padding:.7rem 1rem;border-radius:0 12px 12px 0;margin:.9rem 0;font-size:.93rem}
+.note.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card))}
+.prompt{position:relative;background:var(--code);color:var(--codeink);border-radius:12px;padding:.9rem 4.6rem .9rem 1rem;margin:.7rem 0;font:.88rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.prompt button{position:absolute;top:.5rem;right:.5rem;border:0;background:#ff9900;color:#161e2d;font-weight:600;border-radius:8px;padding:.3rem .7rem;font-size:.8rem;cursor:pointer}
+.sub{font-weight:600;margin:1.1rem 0 .2rem}
+.levels{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));counter-reset:l}
+.levels div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
+.levels b{display:block;color:var(--accent2)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+th,td{padding:.6rem .8rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code{background:color-mix(in srgb,var(--accent) 12%,transparent);padding:.1rem .35rem;border-radius:6px;font-size:.88em}
+footer{border-top:1px solid var(--line);padding:1.4rem 0 2.5rem;color:var(--mute);font-size:.85rem}
+</style>
+<main><div class="wrap">
+
+<section id="summary">
+<h2><span class="n">摘</span>實驗摘要</h2>
+<div class="card" style="padding:1.2rem 1.4rem">
+<ul class="steps" style="padding-left:1.2rem;margin:0">
+<li><b>目標：</b>用 Kiro 的聊天和行內建議產生程式碼，請它解釋程式碼，並用代理式流程從白話目標做出多檔案專案。</li>
+<li><b>任務 1：</b>建立或登入 AWS Builder ID。</li>
+<li><b>任務 2：</b>用 DCV 連到遠端 Windows 桌面，登入 Kiro 並完成初始設定。</li>
+<li><b>任務 3：</b>從三個層次練習：聊天（產生 <code>create_number_list</code>、解釋、執行）、行內建議（Autocomplete，按 Tab 接受）、委派（交給 Kiro 一個目標）。</li>
+<li><b>任務 4：</b>一個提示詞讓 Kiro 建出 <code>calculator.py</code> 和 <code>main.py</code> 並執行，再請它加入 <code>power</code> 函式。</li>
+<li><b>重點：</b>描述你要的結果，不用寫步驟；「Always allow」只適合這種隔離的練習環境。</li>
+</ul>
+</div>
+</section>
+
+<section id="goals">
+<h2><span class="n">★</span>學習目標</h2>
+<div class="grid">
+<div class="card"><div class="ico">💬</div><h3>聊天與行內建議產生程式碼</h3><p>用自然語言描述需求，或在輸入時接受「幽靈文字」建議。</p></div>
+<div class="card"><div class="ico">🔍</div><h3>讓 Kiro 解釋程式碼</h3><p>對現有程式提問，取得白話說明。</p></div>
+<div class="card"><div class="ico">🤖</div><h3>代理式工作流程</h3><p>只講目標，Kiro 自行規劃、建立多個檔案、執行並擴充專案。</p></div>
+</div>
+</section>
+
+<section id="env">
+<h2><span class="n">⚙</span>實驗環境與使用服務</h2>
+<div class="tw"><table>
+<tr><th>服務</th><th>用途</th></tr>
+<tr><td>Kiro</td><td>AI IDE，提供聊天、行內建議、上下文提供者（context providers）。</td></tr>
+<tr><td>Amazon EC2</td><td>Windows 虛擬主機，預先安裝 Kiro，確保每位學員環境一致。</td></tr>
+<tr><td>Amazon DCV</td><td>透過瀏覽器連線遠端桌面，無需在本機安裝用戶端。</td></tr>
+</table></div>
+<div class="note warn"><b>注意：</b>必須等 AWS 服務佈建完成才能繼續；除非指示，不要更改 Region；請勿輸入個人或機密資訊。</div>
+</section>
+
+<section id="t1">
+<h2><span class="n">1</span>建立或登入 AWS Builder ID</h2>
+<p>Kiro 需要 AWS Builder ID（免費、個人層級，與既有 AWS 帳號獨立）。</p>
+<ol class="steps">
+<li>在新分頁開啟 <code>profile.aws.amazon.com</code>。</li>
+<li>依是否已有帳號，展開對應說明建立或登入。</li>
+</ol>
+</section>
+
+<section id="t2">
+<h2><span class="n">2</span>連線到 Kiro IDE 桌面</h2>
+<div class="sub">2.1 連線遠端桌面</div>
+<ol class="steps">
+<li>從 Lab Information 面板複製 <code>LabInstanceURL</code>，貼到新分頁。</li>
+<li>DCV 登入畫面輸入使用者名稱，密碼用面板中的 <code>DCVPassword</code>。</li>
+<li>允許剪貼簿同步（出現 Clipboard synced 即成功）。</li>
+</ol>
+<div class="note">貼上快捷鍵：Windows 用 <code>Ctrl+V</code>；Mac 請用真正的 <code>Control+V</code>，而非 Command+V。也可右鍵選 Paste。</div>
+<div class="sub">2.2 啟動並登入 Kiro</div>
+<ol class="steps">
+<li>點桌面捷徑開啟 Kiro，選 Sign in → AWS Builder ID。</li>
+<li>輸入信箱、密碼與驗證碼，選 Allow access，關閉瀏覽器分頁。</li>
+<li>若出現 400 錯誤，關閉分頁後從 Kiro 重新登入。</li>
+</ol>
+<div class="sub">2.3 初始設定</div>
+<ol class="steps">
+<li>匯入設定頁選 Next，挑選主題（Dark / Light）後 Done。</li>
+<li>Sessions 視窗選 Remind me Later。</li>
+<li>信任資料夾提示：勾選信任父資料夾 <code>student</code> 並確認；預設 shell 選 Command Prompt。</li>
+</ol>
+</section>
+
+<section id="t3">
+<h2><span class="n">3</span>認識與 Kiro 互動的方式</h2>
+<div class="levels">
+<div><b>① 對話</b>用白話提問，取得說明、程式碼或動作。</div>
+<div><b>② 輔助輸入</b>輸入時出現幽靈文字，按 Tab 接受。</div>
+<div><b>③ 委派</b>給目標，Kiro 自行完成步驟。</div>
+</div>
+
+<div class="sub">3.1 建立檔案</div>
+<p>在 Explorer 新增檔案，命名為 <code>my_first_code.py</code>。</p>
+
+<div class="sub">3.2 用聊天產生程式碼</div>
+<p>按 <code>Ctrl+L</code> 開啟聊天面板，確認 <b>Autopilot</b> 已開啟（變更自動套用，否則每次需按 Accept）。</p>
+<div class="prompt"><span>#[[currentlyOpenFiles:active]] Write a Python function called create_number_list that takes a start, end, and step, and returns a list of numbers. Add it to my file.</span><button type="button">複製</button></div>
+<div class="note"><code>#[[currentlyOpenFiles:active]]</code> 是上下文提供者，讓 Kiro 處理目前開啟的檔案；輸入 <code>#</code> 可看到其他選項。預期結果是一個回傳 <code>list(range(start, end, step))</code> 的函式，寫法略有差異也沒關係。</div>
+
+<div class="sub">3.3 請 Kiro 解釋程式碼</div>
+<div class="prompt"><span>#[[currentlyOpenFiles:active]] Explain what this code does</span><button type="button">複製</button></div>
+
+<div class="sub">3.4 執行程式</div>
+<ol class="steps">
+<li>檔案末尾加入 <code>print(create_number_list(1, 10, 2))</code> 並存檔（Ctrl+S）。</li>
+<li>在聊天中請 Kiro 執行並顯示輸出；若跳出核准提示，選 Always allow（Pattern：<code>python *</code>，範圍：此 workspace）。</li>
+<li>預期輸出：<code>[1, 3, 5, 7, 9]</code></li>
+</ol>
+<div class="prompt"><span>#[[currentlyOpenFiles:active]] Run this code and show me the output.</span><button type="button">複製</button></div>
+<div class="note warn">此處「Always allow」僅因為是隔離的練習環境。實務上務必先讀過代理提議的內容再核准，尤其是刪除檔案、改設定或碰真實資料的動作。</div>
+
+<div class="sub">3.5 行內程式碼建議（Autocomplete）</div>
+<ol class="steps">
+<li>點狀態列的 Autocomplete 指示器，選 Enable Autocomplete（若顯示 Disable 表示已啟用，按 Esc）。</li>
+<li>在檔案新行輸入 <code>def add_two_numbers(a, b):</code>，出現幽靈文字後按 <code>Tab</code> 接受。</li>
+<li>預期得到類似 <code>return a + b</code> 的實作；建議內容依時機可能不同。</li>
+</ol>
+</section>
+
+<section id="t4">
+<h2><span class="n">4</span>用代理式工作流程做迷你專案</h2>
+<p>傳統自動完成只補完你正在輸入的那一行；代理則接收目標，自己決定要建哪些檔案、寫什麼、如何執行。</p>
+<div class="sub">4.1 建立計算機專案</div>
+<div class="prompt"><span>Create a simple calculator project with two files: calculator.py containing add, subtract, multiply, and divide functions, and main.py that imports those functions and prints a few example calculations. Then run main.py and show me the output.</span><button type="button">複製</button></div>
+<ol class="steps">
+<li>Kiro 規劃 → 建立 <code>calculator.py</code> → 建立 <code>main.py</code> → 在終端機執行並回報。</li>
+<li>預期輸出類似 <code>10 + 5 = 15</code>、<code>10 / 5 = 2.0</code>（數字與格式可能不同）。</li>
+<li>終端機未顯示時：View › Terminal。</li>
+</ol>
+<div class="sub">4.2 跨檔案擴充</div>
+<div class="prompt"><span>Add a power function to calculator.py and update main.py to print an example using it. Then run main.py again.</span><button type="button">複製</button></div>
+<div class="sub">選做延伸</div>
+<ul class="steps" style="padding-left:1.3rem">
+<li>讓除以零顯示友善錯誤訊息，並在 <code>main.py</code> 加範例。</li>
+<li>為 <code>calculator.py</code> 的每個函式撰寫測試檔，執行並回報結果。</li>
+</ul>
+</section>
+
+<section id="tips">
+<h2><span class="n">✓</span>重點與提醒</h2>
+<div class="grid">
+<div class="card"><h3>三層協作</h3><p>對話 → 行內建議 → 委派，控制權逐步交給代理，但你仍能審視每個提議。</p></div>
+<div class="card"><h3>描述結果而非步驟</h3><p>代理式用法的關鍵是講清楚「要什麼」，由 Kiro 決定怎麼做。</p></div>
+<div class="card"><h3>權限要審慎</h3><p>Always allow 只適用於隔離環境；真實專案請先讀過再核准。</p></div>
+<div class="card"><h3>結束實驗</h3><p>回到 AWS Console，右上角 AWSLabsUser → Sign out，再按 End Lab 並確認。</p></div>
+</div>
+<div class="note">延伸閱讀：Kiro IDE Documentation、Kiro Chat Documentation、Getting started with Kiro、Kiro Authentication、Kiro FAQ。</div>
+</section>
+
+</div></main>
+<footer><div class="wrap">本頁為學習摘要，內容整理自 AWS Training and Certification「Lab 2: Accelerating Software Development using Kiro」，詳細步驟請以官方實驗指南為準。</div></footer>
+
+<script>
+document.querySelectorAll('.prompt button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.parentNode.querySelector('span').textContent;
+    try{navigator.clipboard.writeText(t).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1500)},function(){b.textContent='請手動複製'})}catch(e){b.textContent='請手動複製'}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三個實驗對照：低程式碼 → 開發輔助 → 自建 Agent</title>
+<meta name="claude:search" content="響應式單頁對照表，比較 AWS Agentic AI Foundations 的 Lab1 Amazon Quick、Lab2 Kiro、Task2 Strands Agents，說明從低程式碼、開發輔助到自建 Agent 的學習路徑與差異。">
+<style>
+:root{--bg:#f2f3f3;--card:#fff;--ink:#16191f;--mute:#545b64;--line:#d5dbdb;--accent:#ec7211;--accent2:#0073bb;--warn:#d13212;--code:#232f3e;--codeink:#f2f3f3}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1b2a;--card:#232f3e;--ink:#f2f3f3;--mute:#aab7b8;--line:#3b4a5c;--accent:#ff9900;--accent2:#4aa3df;--warn:#ff7a59;--code:#161e2d;--codeink:#f2f3f3}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.hero{background:linear-gradient(135deg,#161e2d,#232f3e 60%,#37475a);border-bottom:4px solid #ff9900;color:#fff;padding:clamp(32px,7vw,72px) 0}
+.hero .tag{display:inline-block;font-size:.8rem;letter-spacing:.06em;background:#ff9900;color:#161e2d;font-weight:600;padding:.2rem .7rem;border-radius:99px}
+.hero h1{margin:.6rem 0 .4rem;font-size:clamp(1.6rem,5vw,2.8rem);line-height:1.25}
+.hero p{margin:0;max-width:62ch;opacity:.92}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.meta span{background:rgba(255,255,255,.16);border-radius:10px;padding:.3rem .8rem;font-size:.9rem}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:.4rem;overflow-x:auto;padding-top:.6rem;padding-bottom:.6rem;scrollbar-width:thin}
+nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--mute);padding:.4rem .9rem;border-radius:99px;font-size:.92rem;border:1px solid transparent}
+nav.tabs a:hover{color:var(--ink);border-color:#ff9900}
+</style>
+<body>
+
+<style>
+header.hero{background:linear-gradient(135deg,#161e2d,#232f3e 60%,#37475a);border-bottom:4px solid #ff9900;color:#fff;padding:clamp(32px,7vw,72px) 0}
+.hero .tag{display:inline-block;font-size:.8rem;letter-spacing:.06em;background:#ff9900;color:#161e2d;font-weight:600;padding:.2rem .7rem;border-radius:99px}
+.hero h1{margin:.6rem 0 .4rem;font-size:clamp(1.6rem,5vw,2.8rem);line-height:1.25}
+.hero p{margin:0;max-width:62ch;opacity:.92}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.meta span{background:rgba(255,255,255,.16);border-radius:10px;padding:.3rem .8rem;font-size:.9rem}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:.4rem;overflow-x:auto;padding-top:.6rem;padding-bottom:.6rem;scrollbar-width:thin}
+nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--mute);padding:.4rem .9rem;border-radius:99px;font-size:.92rem;border:1px solid transparent}
+nav.tabs a:hover{color:var(--ink);border-color:#ff9900}
+</style>
+<header class="hero"><div class="wrap">
+<span class="tag">AWS Agentic AI Foundations · 對照總覽</span>
+<h1>低程式碼 → 開發輔助 → 自建 Agent</h1>
+<p>三個實驗用三種方式接觸 AI Agent：先用自然語言設定現成平台，再讓 Agent 幫你寫程式，最後自己用程式碼打造 Agent。這一頁幫你比較它們的差異與適用情境。</p>
+<div class="meta"><span>Lab 1 · Amazon Quick</span><span>Lab 2 · Kiro</span><span>Task 2 · Strands Agents</span></div>
+</div></header>
+<nav class="tabs"><div class="wrap">
+<a href="#path">學習路徑</a><a href="#compare">對照表</a><a href="#control">控制程度</a><a href="#choose">如何選擇</a><a href="#concepts">共通觀念</a><a href="#links">開啟摘要</a>
+</div></nav>
+<style>
+main{padding:clamp(20px,4vw,40px) 0 60px}
+section{margin-bottom:clamp(28px,5vw,48px);scroll-margin-top:64px}
+h2{font-size:clamp(1.25rem,3vw,1.6rem);margin:0 0 1rem;display:flex;align-items:center;gap:.6rem}
+h2 .n{background:var(--accent);color:#161e2d;font-weight:700;border-radius:10px;min-width:2rem;height:2rem;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;min-width:0}
+.card h3{margin:.1rem 0 .4rem;font-size:1.05rem}
+.card p{margin:0;color:var(--mute);font-size:.95rem}
+.ico{font-size:1.5rem}
+ol.steps{margin:0;padding-left:1.3rem}
+ol.steps li{margin:.35rem 0}
+.note{border-left:4px solid var(--accent2);background:color-mix(in srgb,var(--accent2) 10%,var(--card));padding:.7rem 1rem;border-radius:0 12px 12px 0;margin:.9rem 0;font-size:.93rem}
+.note.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card))}
+.prompt{position:relative;background:var(--code);color:var(--codeink);border-radius:12px;padding:.9rem 4.6rem .9rem 1rem;margin:.7rem 0;font:.88rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.prompt button{position:absolute;top:.5rem;right:.5rem;border:0;background:#ff9900;color:#161e2d;font-weight:600;border-radius:8px;padding:.3rem .7rem;font-size:.8rem;cursor:pointer}
+.sub{font-weight:600;margin:1.1rem 0 .2rem}
+.levels{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));counter-reset:l}
+.levels div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
+.levels b{display:block;color:var(--accent2)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+th,td{padding:.6rem .8rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code{background:color-mix(in srgb,var(--accent) 12%,transparent);padding:.1rem .35rem;border-radius:6px;font-size:.88em}
+footer{border-top:1px solid var(--line);padding:1.4rem 0 2.5rem;color:var(--mute);font-size:.85rem}
+.path{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));counter-reset:p}
+.path a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:1rem 1.1rem}
+.path a:hover{border-color:var(--accent2);border-top-color:var(--accent)}
+.path b{display:block;font-size:1.05rem}
+.path small{color:var(--mute)}
+.path .lv{display:inline-block;font-size:.78rem;background:var(--accent);color:#161e2d;font-weight:600;border-radius:99px;padding:.05rem .6rem;margin-bottom:.4rem}
+.ctl{display:flex;align-items:center;gap:6px;margin:.3rem 0}
+.ctl i{flex:1;height:8px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
+.ctl i s{position:absolute;left:0;top:0;bottom:0;background:var(--accent2);border-radius:99px}
+.ctl span{font-size:.85rem;color:var(--mute);min-width:5.2rem}
+</style>
+<main><div class="wrap">
+
+<section id="path">
+<h2><span class="n">→</span>學習路徑</h2>
+<div class="path">
+<a href="Lab1 Amazon Quick.html"><span class="lv">低程式碼</span><b>Lab 1 · Amazon Quick</b><small>在主控台用自然語言與 Instructions 設定 HR 政策 Chat Agent，不寫程式。</small></a>
+<a href="Lab2 Kiro.html"><span class="lv">開發輔助</span><b>Lab 2 · Kiro</b><small>AI IDE 幫你寫、解釋、執行程式；從聊天到委派目標。</small></a>
+<a href="Lab3 Task2.html"><span class="lv">自建 Agent</span><b>Task 2 · Strands Agents</b><small>用 Python 自己組裝模型、工具與提示詞，做出 RecipeBot。</small></a>
+</div>
+<div class="note">三者的差別在「誰負責組裝 Agent」：Quick 由平台組裝，你只設定；Kiro 的 Agent 是你的助手，替你寫程式；Strands 則由你親手寫出 Agent。</div>
+</section>
+
+<section id="compare">
+<h2><span class="n">表</span>對照表</h2>
+<div class="tw"><table>
+<tr><th>面向</th><th>Lab 1 · Amazon Quick</th><th>Lab 2 · Kiro</th><th>Task 2 · Strands Agents</th></tr>
+<tr><td>層級</td><td>低程式碼</td><td>開發輔助</td><td>自建 Agent</td></tr>
+<tr><td>Agent 的角色</td><td>面向員工的專用助理（HR Policy Assistant）</td><td>替開發者寫程式的 AI 夥伴</td><td>你自己設計的 Agent（對話助理、RecipeBot）</td></tr>
+<tr><td>使用者</td><td>業務／HR 等非工程人員也能上手</td><td>開發者，需 Python 基礎</td><td>開發者，需寫 Python</td></tr>
+<tr><td>操作方式</td><td>主控台介面 + 自然語言指令</td><td>IDE 聊天、行內建議、委派目標</td><td>Jupyter Notebook 寫程式</td></tr>
+<tr><td>工具／知識來源</td><td>Space 內的文件（PDF、CSV）</td><td>專案檔案、終端機、上下文提供者（<code>#</code>）</td><td>自訂 <code>@tool</code>、內建 <code>calculator</code>、<code>websearch</code></td></tr>
+<tr><td>行為如何設定</td><td>Instructions 的四道邊界與 Capabilities</td><td>提示詞；以 Autopilot 與核准機制控管</td><td><code>system_prompt</code>、工具清單、模型參數</td></tr>
+<tr><td>模型</td><td>平台內建，不需選擇</td><td>平台內建</td><td>自選，Bedrock 上的 Nova Lite；可調 temperature</td></tr>
+<tr><td>可見度／除錯</td><td>測試對話、Sources 引用來源</td><td>聊天與終端機輸出</td><td>Python <code>logging</code> 看內部流程</td></tr>
+<tr><td>分享與發布</td><td>Publish，分享 Agent 與 Space（Owner／Viewer）</td><td>成果是程式碼檔案</td><td>由你決定如何部署</td></tr>
+<tr><td>風險與重點</td><td>確保只依文件回答、敏感事項轉介真人</td><td><code>Always allow</code> 只適合隔離環境</td><td>工具的 docstring 與回傳格式影響 Agent 表現</td></tr>
+<tr><td>實驗環境</td><td>AWS 主控台（Quick）</td><td>EC2 Windows + Amazon DCV</td><td>Notebook（<code>strands</code> 已預裝）</td></tr>
+<tr><td>預計時間</td><td>約 40 分鐘</td><td>約 45 分鐘</td><td>6 個步驟</td></tr>
+<tr><td>核心收穫</td><td>邊界要寫明；有出處才可信</td><td>描述結果而非步驟</td><td>Agent 會自行選擇並組合工具</td></tr>
+</table></div>
+</section>
+
+<section id="control">
+<h2><span class="n">⇄</span>控制程度與門檻</h2>
+<div class="grid">
+<div class="card"><h3>Amazon Quick</h3>
+<div class="ctl"><span>控制彈性</span><i><s style="width:30%"></s></i></div><div class="ctl"><span>程式門檻</span><i><s style="width:5%"></s></i></div><div class="ctl"><span>上線速度</span><i><s style="width:90%"></s></i></div>
+<p>設定即可使用，但行為被限制在平台提供的選項內。</p></div>
+<div class="card"><h3>Kiro</h3>
+<div class="ctl"><span>控制彈性</span><i><s style="width:60%"></s></i></div><div class="ctl"><span>程式門檻</span><i><s style="width:50%"></s></i></div><div class="ctl"><span>上線速度</span><i><s style="width:65%"></s></i></div>
+<p>Agent 幫你寫，你仍需讀懂與審核產出的程式。</p></div>
+<div class="card"><h3>Strands Agents</h3>
+<div class="ctl"><span>控制彈性</span><i><s style="width:95%"></s></i></div><div class="ctl"><span>程式門檻</span><i><s style="width:75%"></s></i></div><div class="ctl"><span>上線速度</span><i><s style="width:40%"></s></i></div>
+<p>模型、工具、提示詞都能自訂，但要自己寫與維護。</p></div>
+</div>
+<div class="note">長條為依實驗內容做的相對示意，不是量測結果。</div>
+</section>
+
+<section id="choose">
+<h2><span class="n">?</span>如何選擇</h2>
+<div class="tw"><table>
+<tr><th>如果你要…</th><th>建議</th></tr>
+<tr><td>讓非工程同事快速擁有「依公司文件回答」的助理</td><td>Amazon Quick</td></tr>
+<tr><td>加快自己寫程式、理解程式、建立小專案</td><td>Kiro</td></tr>
+<tr><td>把 Agent 嵌入自己的應用，或需要自訂工具與模型設定</td><td>Strands Agents</td></tr>
+<tr><td>先驗證想法，再逐步客製化</td><td>先用 Quick 試，需要更多控制時再轉 Strands</td></tr>
+</table></div>
+</section>
+
+<section id="concepts">
+<h2><span class="n">★</span>三者共通的觀念</h2>
+<div class="grid">
+<div class="card"><div class="ico">🎯</div><h3>給目標，由 Agent 規劃</h3><p>三者都不是逐步指令，而是描述目標或角色，由 Agent 決定怎麼做。</p></div>
+<div class="card"><div class="ico">🧰</div><h3>能力來自工具與知識</h3><p>文件（Quick）、檔案與終端機（Kiro）、自訂函式（Strands），都是在擴充 Agent 能做的事。</p></div>
+<div class="card"><div class="ico">🧭</div><h3>提示詞定義行為</h3><p>Instructions、聊天提示詞、<code>system_prompt</code> 本質相同，寫得越明確越可控。</p></div>
+<div class="card"><div class="ico">🛡</div><h3>人要保有審核權</h3><p>Quick 轉介真人、Kiro 要先讀再核准，Strands 以日誌檢視行為。</p></div>
+</div>
+</section>
+
+<section id="links">
+<h2><span class="n">↗</span>開啟各實驗摘要</h2>
+<div class="grid">
+<div class="card"><h3><a href="Lab1 Amazon Quick.html">Lab 1 摘要</a></h3><p>用 Amazon Quick 建立 Chat Agent。</p></div>
+<div class="card"><h3><a href="Lab2 Kiro.html">Lab 2 摘要</a></h3><p>使用 Kiro 加速軟體開發。</p></div>
+<div class="card"><h3><a href="Lab3 Task2.html">Task 2 摘要</a></h3><p>建立你的第一個 AI Agent。</p></div>
+</div>
+</section>
+
+</div></main>
+<footer><div class="wrap">本頁為學習摘要的對照整理，依各實驗摘要頁的內容比較，細節以官方實驗與原 Notebook 為準。</div></footer>
+</body>
+</html>
